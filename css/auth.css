@@ -1,0 +1,926 @@
+/* ========================================
+   ОБЩИЕ СТИЛИ
+   ======================================== */
+
+/* Сброс стандартных отступов и полей для всех элементов */
+* {
+	margin: 0; /* Убирает внешние отступы */
+	padding: 0; /* Убирает внутренние отступы */
+	box-sizing: border-box; /* Включает border-box модель расчета размеров */
+}
+
+/* Подключение внешних шрифтов из Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&family=Sansation:wght@700&display=swap');
+
+/* Стили для основного контейнера страницы */
+body {
+  display: flex; /* Включает flexbox布局 */
+  justify-content: center; /* Горизонтальное центрирование содержимого */
+  align-items: center; /* Вертикальное центрирование содержимого */
+  background: #ece7e7; /* Цвет фона страницы - светло-серый */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Основной шрифт */
+}
+
+/* Контейнер-обертка для всего контента */
+.pagewrap {
+  width: 100%; /* Ширина 100% от родительского элемента */
+  max-width: 1200px; /* Максимальная ширина 1200px */
+  margin: 0 auto; /* Автоматические боковые отступы для центрирования */
+}
+
+/* ========================================
+  ШАПКА САЙТА
+======================================== */
+
+/* Стили для верхней части страницы */
+header {
+  border-bottom: 3px solid #258818; /* Зеленая нижняя граница толщиной 3px */
+  height: 80px; /* Фиксированная высота шапки */
+  background: #f5f0f0; /* Цвет фона шапки - светло-бежевый */
+  box-shadow: 0 4px 12px rgba(37, 136, 24, 0.15); /* Тень с зеленым оттенком */
+  border-radius: 0 0 12px 12px; /* Скругление только нижних углов */
+}
+
+/* Контейнер для логотипа и названия сайта */
+.logo-name { 
+  display: flex; /* Flexbox для горизонтального расположения */
+  justify-content: center; /* Центрирование по горизонтали */
+  align-items: center; /* Центрирование по вертикали */
+  height: 100%; /* Занимает всю высоту родителя */
+  text-decoration: none; /* Убирает подчеркивание у ссылки */
+}
+
+/* Стили для изображения логотипа */
+#logo { 
+  height: 70px; /* Фиксированная высота логотипа */
+  margin-right: 15px; /* Отступ справа от логотипа */
+  transition: transform 0.3s ease; /* Плавная анимация трансформации */
+}
+
+/* Стили для текстового названия компании */
+#text { 
+  font-size: 38px; /* Крупный размер шрифта */
+  color: #258818; /* Зеленый цвет текста */
+  font-family: "Sansation", sans-serif; /* Кастомный шрифт */
+  font-weight: 700; /* Жирное начертание */
+  text-decoration: underline #ff0000; /* Красное подчеркивание */
+  text-underline-offset: 10px; /* Отступ подчеркивания от текста */
+  letter-spacing: -0.5px; /* Уменьшение межбуквенного расстояния */
+}
+
+/* ========================================
+  ЦЕНТРАЛЬНЫЙ КОНТЕЙНЕР
+======================================== */
+
+/* Основной контейнер для форм авторизации */
+.login-box { 
+  position: absolute; /* Абсолютное позиционирование */
+  top: 50%; /* Позиционирование от верха на 50% */
+  left: 50%; /* Позиционирование от левого края на 50% */
+  max-width: 500px; /* Максимальная ширина контейнера */
+  transform: translate(-50%, -50%); /* Сдвиг для точного центрирования */
+  margin: 0 auto; /* Автоматические боковые отступы */
+  width: 100%; /* Ширина 100% от родителя */
+}
+
+/* Общие стили для контейнеров входа и регистрации */
+.login-container, .register-container {
+  background: #f7f3f3; /* Цвет фона форм - светло-серый */
+  border-radius: 16px; /* Сильное скругление углов */
+  box-shadow: 0 15px 25px rgba(0,0,0,.6); /* Тень вокруг формы */
+  padding: 30px; /* Внутренние отступы со всех сторон */
+  border: 1px solid #e8f5e8; /* Тонкая зеленая граница */
+  transition: all 0.3s ease; /* Плавный переход для всех свойств */
+}
+
+/* Эффект при наведении на формы */
+.login-container:hover, .register-container:hover {
+  box-shadow: 0 15px 50px rgba(37, 136, 24, 0.15); /* Усиленная тень с зеленым оттенком */
+}
+
+/* Контейнер регистрации скрыт по умолчанию */
+.register-container {
+  display: none; /* Полностью скрывает элемент */
+}
+
+/* ========================================
+  ЗАГОЛОВОК ФОРМЫ
+======================================== */
+
+/* Контейнер заголовка формы */
+.form-title {
+  text-align: center; /* Выравнивание текста по центру */
+  border-bottom: 2px solid #cbeecb; /* Зеленая нижняя разделительная линия */
+}
+
+/* Заголовок формы */
+.form-title h2 {
+  color: #258818; /* Зеленый цвет текста */
+  text-transform: uppercase; /* Преобразование текста в верхний регистр */
+  font-size: 28px; /* Размер шрифта */
+  margin-bottom: 5px; /* Небольшой отступ снизу */
+  font-weight: 700; /* Жирное начертание */
+  letter-spacing: 0.5px; /* Увеличение межбуквенного расстояния */
+}
+
+/* Подзаголовок-приветствие */
+.welcome-text {
+  color: #666; /* Серый цвет текста */
+  font-size: 15px; /* Размер шрифта */
+  line-height: 1.5; /* Межстрочный интервал */
+}
+
+/* ========================================
+  ПОЛЯ ВВОДА
+======================================== */
+
+/* Контейнер для поля ввода */
+.user-box {
+  position: relative; /* Относительное позиционирование для дочерних элементов */
+}
+
+/* Стили для полей ввода текста */
+.login-box .user-box input { 
+  width: 100%; /* Ширина 100% от родителя */
+  padding: 12px 0; /* Вертикальные отступы внутри поля */
+  font-size: 19px; /* Размер шрифта в поле */
+  color: #2c3e50; /* Цвет текста - темно-синий */
+  border: none; /* Убирает стандартную границу */
+  border-bottom: 2px solid #e0e0e0; /* Нижняя граница поля */
+  outline: none; /* Убирает outline при фокусе */
+  background: transparent; /* Прозрачный фон */
+  transition: all 0.3s ease; /* Плавный переход всех свойств */
+  font-weight: 500; /* Средняя толщина шрифта */
+}
+
+/* Стили для поля ввода при получении фокуса */
+.login-box .user-box input:focus {
+  border-bottom-color: transparent; /* Делает нижнюю границу прозрачной */
+}
+
+/* Анимированная линия-индикатор под полем ввода */
+.input-line {
+  position: absolute; /* Абсолютное позиционирование относительно родителя */
+  bottom: 0; /* Прижимается к низу родителя */
+  left: 0; /* Начинается от левого края */
+  width: 0; /* Начальная ширина 0 */
+  height: 2px; /* Высота линии */
+  background: linear-gradient(90deg, #258818, #32cd32); /* Градиентный фон */
+  transition: width 0.4s ease; /* Плавное изменение ширины */
+}
+
+/* Анимация линии при фокусе на поле ввода */
+.login-box .user-box input:focus ~ .input-line {
+  width: 100%; /* Линия расширяется на всю ширину */
+}
+
+/* Стили для плавающих лейблов полей ввода */
+.login-box .user-box .box-login { 
+  position: absolute; /* Абсолютное позиционирование */
+  top: 16px; /* Позиция от верха родителя */
+  left: 0; /* Позиция от левого края */
+  font-size: 16px; /* Размер шрифта лейбла */
+  color: #888; /* Серый цвет текста */
+  pointer-events: none; /* Отключает взаимодействие с мышью */
+  transition: all 0.3s ease; /* Плавный переход всех свойств */
+  font-weight: 500; /* Средняя толщина шрифта */
+}
+
+/* Стили для лейбла при фокусе или заполненном поле */
+.login-box .user-box input:focus ~ .box-login, 
+.login-box .user-box .box-login.active { 
+  top: -2px;
+  font-size: 12px;
+  color: #258818;
+  font-weight: 600;
+  background: linear-gradient(90deg, #258818, #32cd32);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+  ФОРМЫ SELECT В РЕГИСТРАЦИИ
+======================================== */
+
+/* Контейнер для строк формы с двумя колонками */
+.form-row {
+  display: grid; /* CSS Grid布局 */
+  grid-template-columns: 1fr 1fr; /* Две колонки равной ширины */
+  gap: 10px; /* Расстояние между колонками */
+}
+
+/* Стили для лейблов выпадающих списков */
+.select-label {
+  display: block; /* Блочное отображение */
+  margin-bottom: 8px; /* Отступ снизу */
+  color: #258818; /* Зеленый цвет текста */
+  font-size: 14px; /* Размер шрифта */
+  font-weight: 600; /* Полужирное начертание */
+}
+
+/* Стили для выпадающих списков */
+select {
+  width: 100%; /* Ширина 100% от родителя */
+  padding: 14px 16px; /* Внутренние отступы */
+  font-size: 15px; /* Размер шрифта */
+  border: 2px solid #e8f5e8; /* Зеленая граница */
+  border-radius: 10px; /* Скругление углов */
+  background: #f8fff8; /* Светло-зеленый фон */
+  color: #2c3e50; /* Цвет текста */
+  font-weight: 500; /* Средняя толщина шрифта */
+  transition: all 0.3s ease; /* Плавный переход всех свойств */
+  cursor: pointer; /* Курсор-указатель */
+  appearance: none; /* Убирает стандартный вид браузера */
+  /* Кастомная стрелка для выпадающего списка */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23258818' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat; /* Запрещает повторение фона */
+  background-position: right 16px center; /* Позиция стрелки справа */
+  background-size: 16px; /* Размер стрелки */
+}
+
+/* Стили для выпадающего списка при фокусе */
+select:focus {
+  border-color: #258818; /* Ярко-зеленая граница */
+  outline: none; /* Убирает стандартный outline */
+  box-shadow: 0 0 0 3px rgba(37, 136, 24, 0.1); /* Тень при фокусе */
+  background-color: #ffffff; /* Белый фон */
+}
+
+/* ========================================
+  КНОПКИ
+======================================== */
+
+/* Основные стили кнопок авторизации/регистрации */
+.auth-button {
+  width: 100%; /* Ширина 100% от родителя */
+  background: linear-gradient(135deg, #258818 0%, #32cd32 100%); /* Градиентный фон */
+  border: none; /* Убирает границу */
+  padding: 12px 16px; /* Внутренние отступы */
+  color: #ffffff; /* Белый цвет текста */
+  font-size: 16px; /* Размер шрифта */
+  font-weight: 600; /* Полужирное начертание */
+  text-transform: uppercase; /* Преобразование текста в верхний регистр */
+  border-radius: 12px; /* Скругление углов */
+  cursor: pointer; /* Курсор-указатель */
+  transition: all 0.3s ease; /* Плавный переход всех свойств */
+  margin-top: 10px; /* Отступ сверху */
+  display: flex; /* Flexbox для выравнивания содержимого */
+  align-items: center; /* Вертикальное выравнивание */
+  justify-content: space-between; /* Распределение пространства между элементами */
+  box-shadow: 0 4px 15px rgba(37, 136, 24, 0.3); /* Тень кнопки */
+}
+
+/* Эффект при наведении на кнопку */
+.auth-button:hover {
+  transform: translateY(-2px); /* Легкий подъем кнопки */
+  box-shadow: 0 8px 25px rgba(37, 136, 24, 0.4); /* Усиленная тень */
+  background: linear-gradient(135deg, #1f7215 0%, #28a428 100%); /* Темный градиент */
+}
+
+/* Текст внутри кнопки */
+.button-text {
+  letter-spacing: 0.5px; /* Увеличение межбуквенного расстояния */
+}
+
+/* Стрелка внутри кнопки */
+.button-arrow {
+  font-size: 18px; /* Размер стрелки */
+  transition: transform 0.3s ease; /* Плавная анимация трансформации */
+}
+
+/* Анимация стрелки при наведении на кнопку */
+.auth-button:hover .button-arrow {
+  transform: translateX(4px); /* Сдвиг стрелки вправо */
+}
+
+/* ========================================
+  КНОПКА ГЛАЗОК ДЛЯ ПАРОЛЯ
+======================================== */
+
+/* Кнопка показа/скрытия пароля */
+.password-control {
+	position: absolute; /* Абсолютное позиционирование */
+	top: 16px; /* Позиция от верха родителя */
+	right: 8px; /* Позиция от правого края */
+	width: 24px; /* Ширина иконки */
+	height: 24px; /* Высота иконки */
+	background: url(../images/view.svg) 0 0 no-repeat; /* Иконка открытого глаза */
+  background-size: contain; /* Масштабирование фона по размеру */
+  cursor: pointer; /* Курсор-указатель */
+  opacity: 0.5; /* Полупрозрачность */
+  transition: all 0.3s ease; /* Плавный переход всех свойств */
+  filter: hue-rotate(120deg); /* Изменение цвета иконки фильтром */
+}
+
+/* Эффект при наведении на кнопку глаза */
+.password-control:hover {
+  opacity: 1; /* Полная непрозрачность */
+  transform: scale(1.1); /* Легкое увеличение */
+}
+
+/* Стиль для состояния "пароль скрыт" */
+.password-control.view {
+	background: url(../images/no-view.svg) 0 0 no-repeat; /* Иконка закрытого глаза */
+  background-size: contain; /* Масштабирование фона */
+}
+
+/* ========================================
+  ФУТЕР ФОРМЫ
+======================================== */
+
+/* Нижняя часть формы */
+.form-footer {
+  margin-top: 15px; /* Отступ сверху */
+  padding-top: 15px; /* Внутренний отступ сверху */
+  border-top: 2px solid #c8f3c8; /* Верхняя разделительная линия */
+}
+
+/* Контейнер контактной информации */
+.contact-info {
+  display: flex; /* Flexbox布局 */
+  align-items: center; /* Вертикальное выравнивание элементов */
+  gap: 15px; /* Расстояние между элементами */
+  margin-bottom: 15px; /* Отступ снизу */
+  padding: 15px; /* Внутренние отступы */
+  background: #f8fff8; /* Светло-зеленый фон */
+  border-radius: 10px; /* Скругление углов */
+  border: 1px solid #e8f5e8; /* Тонкая зеленая граница */
+}
+
+/* Иконка телефона */
+.phone-icon {
+  font-size: 24px;
+}
+
+/* Текст "Диспетчерская служба" */
+.contact-label {
+  font-size: 18px; /* Размер шрифта */
+  color: #000; /* Черный цвет текста */
+}
+
+/* Номер телефона */
+.contact-phone {
+  font-size: 18px; /* Размер шрифта */
+  font-weight: 700; /* Жирное начертание */
+  color: #258818; /* Зеленый цвет текста */
+}
+
+/* ========================================
+  ПЕРЕКЛЮЧАТЕЛИ ФОРМ
+======================================== */
+
+/* Контейнер для переключателей между формами */
+.switch-form {
+  text-align: center; /* Выравнивание текста по центру */
+  margin-bottom: 10px; /* Отступ снизу */
+}
+
+/* Ссылка-переключатель между формами */
+.switch-link {
+  color: #258818; /* Зеленый цвет текста */
+  font-weight: 600; /* Полужирное начертание */
+}
+
+/* Эффект при наведении на ссылку-переключатель */
+.switch-link:hover {
+  color: #1f7215; /* Темно-зеленый цвет */
+  text-decoration: underline; /* Подчеркивание текста */
+  text-underline-offset: 5px; /* Отступ подчеркивания от текста */
+  transition: all 0.3s ease; /* Плавный переход всех свойств */
+  cursor: pointer; /* Курсор-указатель */
+}
+
+/* ========================================
+  СООБЩЕНИЯ
+======================================== */
+
+/* Общие стили для сообщений об ошибках и успехе */
+.error-message, .success-message {
+  padding: 15px 20px; /* Внутренние отступы */
+  border-radius: 10px; /* Скругление углов */
+  font-size: 14px; /* Размер шрифта */
+  margin-bottom: 25px; /* Отступ снизу */
+  display: flex; /* Flexbox布局 */
+  align-items: center; /* Вертикальное выравнивание */
+  gap: 10px; /* Расстояние между иконкой и текстом */
+  font-weight: 500; /* Средняя толщина шрифта */
+}
+
+/* Стили для сообщений об ошибках */
+.error-message {
+  color: #d32f2f; /* Красный цвет текста */
+  background: #ffebee; /* Светло-красный фон */
+  border: 1px solid #ffcdd2; /* Красная граница */
+}
+
+/* Стили для сообщений об успехе */
+.success-message {
+  color: #258818; /* Зеленый цвет текста */
+  background: #e8f5e8; /* Светло-зеленый фон */
+  border: 1px solid #c8e6c9; /* Зеленая граница */
+}
+
+/* Иконки для сообщений */
+.error-icon, .success-icon {
+  font-size: 18px; /* Размер иконок */
+}
+
+/* Стили для отображения версии приложения */
+.ver {
+  text-align: right; /* Выравнивание текста по правому краю */
+  color: #888; /* Серый цвет текста */
+  font-size: 12px; /* Маленький размер шрифта */
+  margin-top: 20px; /* Отступ сверху */
+  opacity: 0.7; /* Полупрозрачность */
+  width: 100%; /* Ширина 100% от родителя */
+  display: block; /* Блочное отображение */
+}
+
+/* ========================================
+  ЦВЕТА ИКОНОК
+======================================== */
+/* Иконка почты */
+.fa-envelope {
+  color: #3498db;
+}
+/* Иконки замка (пароль) */
+.fa-unlock-alt {
+  color: #e74c3c; /* Красный цвет для безопасности */
+}
+/* Иконка телефона */
+.phone-icon {
+  color: #ff0202; /* Красный цвет иконки */
+}
+/* Иконки пользователя */
+.fa-user {
+  color: #9b59b6; /* Фиолетовый цвет для пользователя */
+}
+/* Иконка организации */
+.fa-bank, .fa-building {
+  color: #e67e22; /* Оранжевый для организаций */
+}
+/* Иконка отдела/структуры */
+.fa-sitemap {
+  color: #34495e; /* Темно-синий для структуры */
+}
+/* Иконки для сообщений об ошибках */
+.error-icon .fa-exclamation-triangle {
+  color: #e74c3c; /* Красный для ошибок */
+}
+/* Иконки для сообщений об успехе */
+.success-icon .fa-check {
+  color: #27ae60; /* Зеленый для успеха */
+}
+
+
+/* ========================================
+  АНИМАЦИИ
+======================================== */
+
+/* Анимация плавного появления элементов */
+@keyframes fadeIn {
+  from {
+    opacity: 0; /* Начальная прозрачность 0 */
+    transform: translateY(20px); /* Начальное положение смещено вниз */
+  }
+  to {
+    opacity: 1; /* Конечная прозрачность 1 */
+    transform: translateY(0); /* Конечное положение */
+  }
+}
+
+/* Применение анимации к контейнерам форм */
+.login-container, .register-container {
+  animation: fadeIn 0.5s ease-out; /* Анимация появления за 0.5 секунд */
+}
+
+/* ========================================
+  АДАПТИВНОСТЬ - ПЛАНШЕТЫ
+======================================== */
+
+@media (max-width: 768px) {
+  body {
+    align-items: center;
+    padding: 0px 5px;
+    min-height: 100vh;
+    justify-content: flex-start; /* Шапка сверху */
+  }
+  
+  .pagewrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  header {
+    height: auto;
+    min-height: 60px;
+    padding: 5px 0;
+    margin-bottom: 15px;
+  }
+  
+  .logo-name {
+    height: auto;
+    min-height: 50px;
+    padding: 5px;
+  }
+  
+  #logo {
+    height: 40px;
+    margin-right: 8px;
+  }
+  
+  #text {
+    font-size: 22px;
+    text-underline-offset: 6px;
+  }
+  
+  .login-box {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: 400px;
+    margin: auto; /* Центрирование по вертикали */
+    padding: 0 5px;
+  }
+  
+  .login-container, .register-container {
+    padding: 20px 15px;
+    margin-bottom: 15px;
+  }
+  
+  .form-title h2 {
+    font-size: 22px;
+  }
+  
+  .welcome-text {
+    font-size: 14px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .login-box .user-box input {
+    font-size: 16px;
+    padding: 10px 0;
+  }
+  
+  .login-box .user-box .box-login {
+    top: 12px;
+    font-size: 15px;
+  }
+  
+  .login-box .user-box input:focus ~ .box-login, 
+  .login-box .user-box input:valid ~ .box-login {
+    top: -4px;
+    font-size: 11px;
+  }
+  
+  select {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  
+  .auth-button {
+    padding: 12px 14px;
+    font-size: 15px;
+    margin-top: 15px;
+  }
+  
+  .password-control {
+    top: 12px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+  }
+  
+  .contact-info {
+    padding: 10px 12px;
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .phone-icon {
+    font-size: 20px;
+  }
+  
+  .contact-label, .contact-phone {
+    font-size: 16px;
+  }
+  
+  .form-footer {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+  
+  .switch-form {
+    margin-bottom: 8px;
+  }
+  
+  .error-message, .success-message {
+    padding: 12px 15px;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+}
+
+/* ========================================
+  АДАПТИВНОСТЬ - МОБИЛЬНЫЕ ТЕЛЕФОНЫ
+======================================== */
+
+@media (max-width: 480px) {
+  body {
+    padding: 0px 5px;
+    align-items: center;
+    min-height: 100vh;
+    justify-content: flex-start; /* Шапка сверху */
+  }
+
+  .pagewrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  header {
+    min-height: 50px;
+    margin-bottom: 10px;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  .logo-name {
+    min-height: 45px;
+  }
+  
+  #logo {
+    height: 35px;
+    margin-right: 6px;
+  }
+  
+  #text {
+    font-size: 18px;
+    text-underline-offset: 4px;
+  }
+  
+  .login-box {
+    margin: auto; /* Центрирование по вертикали */
+    padding: 0;
+    width: 100%;
+    max-width: 350px;
+  }
+  
+  .login-container, .register-container {
+    padding: 15px 12px; /* Уменьшил отступы */
+    border-radius: 12px;
+    margin-bottom: 8px; /* Уменьшил отступ */
+  }
+  
+  .form-title {
+    margin-bottom: 12px; /* Уменьшил отступ */
+  }
+  
+  .form-title h2 {
+    font-size: 20px;
+    margin-bottom: 3px;
+  }
+  
+  .welcome-text {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  
+  .login-box .user-box input {
+    font-size: 16px;
+    padding: 8px 0; /* Уменьшил отступы */
+  }
+  
+  .login-box .user-box .box-login {
+    top: 10px; /* Опустил лейбл */
+    font-size: 14px;
+  }
+  
+  .login-box .user-box input:focus ~ .box-login, 
+  .login-box .user-box input:valid ~ .box-login {
+    top: -8px; /* Опустил при фокусе */
+    font-size: 11px;
+  }
+  
+  .auth-button {
+    padding: 10px 12px; /* Уменьшил отступы */
+    font-size: 14px;
+    border-radius: 10px;
+    margin-top: 10px; /* Уменьшил отступ */
+  }
+  
+  .user-box {
+    margin-bottom: 15px; /* Уменьшил расстояние между полями */
+  }
+  
+  .contact-info {
+    padding: 8px 10px; /* Уменьшил отступы */
+    flex-direction: row;
+    gap: 6px; /* Уменьшил расстояние */
+    text-align: left;
+    margin-bottom: 12px; /* Уменьшил отступ */
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .phone-icon {
+    font-size: 18px;
+  }
+  
+  .contact-label, .contact-phone {
+    font-size: 14px; /* Уменьшил шрифт */
+  }
+  
+  .form-footer {
+    margin-top: 12px; /* Уменьшил отступ */
+    padding-top: 10px; /* Уменьшил отступ */
+  }
+  
+  .switch-form {
+    margin-bottom: 6px; /* Уменьшил отступ */
+  }
+  
+  select {
+    padding: 10px 12px; /* Уменьшил отступы */
+    font-size: 14px;
+  }
+  
+  .password-control {
+    top: 10px; /* Опустил кнопку */
+    right: 4px; /* Уменьшил отступ */
+    width: 18px; /* Уменьшил размер */
+    height: 18px;
+  }
+  
+  .error-message, .success-message {
+    padding: 8px 10px; /* Уменьшил отступы */
+    font-size: 12px;
+    margin-bottom: 12px; /* Уменьшил отступ */
+    line-height: 1.3; /* Уменьшил межстрочный интервал */
+  }
+  
+  /* Уменьшил расстояния для select элементов */
+  .form-row {
+    gap: 8px; /* Уменьшил расстояние между select */
+  }
+  
+  .select-label {
+    margin-bottom: 6px; /* Уменьшил отступ */
+  }
+  
+  .ver {
+    margin-top: 12px; /* Уменьшил отступ версии */
+  }
+}
+
+/* ========================================
+  АДАПТИВНОСТЬ - ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ
+======================================== */
+
+@media (max-width: 320px) {
+  body {
+    padding: 0px 3px;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  
+  .pagewrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  .login-box {
+    max-width: 300px;
+    margin: auto;
+  }
+
+  .login-container, .register-container {
+    padding: 12px 10px; /* Уменьшил отступы */
+  }
+  
+  .form-title {
+    margin-bottom: 10px; /* Уменьшил отступ */
+  }
+  
+  .form-title h2 {
+    font-size: 18px;
+    margin-bottom: 2px; /* Уменьшил отступ */
+  }
+  
+  .welcome-text {
+    font-size: 12px;
+    line-height: 1.3; /* Уменьшил межстрочный интервал */
+  }
+  
+  .user-box {
+    margin-bottom: 12px; /* Уменьшил расстояние между полями */
+  }
+  
+  .login-box .user-box input {
+    font-size: 14px;
+    padding: 6px 0; /* Уменьшил отступы */
+  }
+  
+  .login-box .user-box .box-login {
+    top: 8px; /* Опустил лейбл */
+    font-size: 12px;
+  }
+  
+  .login-box .user-box input:focus ~ .box-login, 
+  .login-box .user-box input:valid ~ .box-login {
+    top: -10px; /* Опустил при фокусе */
+    font-size: 10px;
+  }
+  
+  .auth-button {
+    padding: 8px 10px; /* Уменьшил отступы */
+    font-size: 12px;
+    margin-top: 8px; /* Уменьшил отступ */
+  }
+  
+  .form-row {
+    gap: 6px; /* Уменьшил расстояние между select */
+  }
+  
+  select {
+    padding: 8px 10px; /* Уменьшил отступы */
+    font-size: 12px;
+  }
+  
+  .select-label {
+    margin-bottom: 4px; /* Уменьшил отступ */
+    font-size: 12px;
+  }
+  
+  .contact-info {
+    padding: 6px 8px; /* Уменьшил отступы */
+    gap: 4px; /* Уменьшил расстояние */
+    margin-bottom: 8px;
+  }
+
+  .phone-icon {
+    font-size: 16px;
+  }
+  
+  .contact-label, .contact-phone {
+    font-size: 13px;
+  }
+  
+  .form-footer {
+    margin-top: 10px; /* Уменьшил отступ */
+    padding-top: 8px; /* Уменьшил отступ */
+  }
+  
+  .switch-form {
+    margin-bottom: 4px; /* Уменьшил отступ */
+  }
+  
+  .password-control {
+    top: 8px;
+    right: 2px;
+    width: 16px;
+    height: 16px;
+  }
+  
+  .error-message, .success-message {
+    padding: 6px 8px;
+    font-size: 11px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  
+  .ver {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+}
+
+/* ========================================
+  ИСПРАВЛЕНИЯ ДЛЯ БОЛЬШИХ ЭКРАНОВ
+======================================== */
+
+@media (min-width: 769px) {
+  .login-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0 auto;
+    padding: 0;
+  }
+  
+  body {
+    align-items: center;
+    padding: 0;
+  }
+}

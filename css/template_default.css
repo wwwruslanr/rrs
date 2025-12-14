@@ -1,0 +1,3487 @@
+/* ========================================
+   CSS VARIABLES И СБРОС СТИЛЕЙ
+   ======================================== */
+
+/* Современная цветовая схема для профессионального вида */
+:root {
+  --primary-color: #202fb3;           /* Основной цвет - темно-синий */
+  --primary-light: #2d4a8a;           /* Светлый вариант основного цвета */
+  --secondary-color: #047857;         /* Вторичный цвет - изумрудный */
+  --accent-color: #dc2626;            /* Акцентный цвет - красный */
+  --surface: #ffffff;                 /* Цвет фона элементов - белый */
+  --text-primary: #1e293b;            /* Основной цвет текста - темно-серый */
+  --text-secondary: #64748b;          /* Вторичный цвет текста - серый */
+  --border: #e2e8f0;                  /* Цвет границ - светло-серый */
+  --border-hover: #cbd5e1;            /* Цвет границ при наведении */
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --border-radius: 12px;              /* Радиус скругления углов */
+  --transition: all 0.2s ease-in-out; /* Плавные переходы */
+  --error-color: #dc2626;             /* Цвет для ошибок */
+  --success-color: #059669;           /* Цвет для успешных действий */
+  --warning-color: #d97706;           /* Цвет для предупреждений */
+  --info-color: #2563eb;              /* Цвет для информационных сообщений */
+  --sidebar-color: linear-gradient(315deg, rgb(210, 66, 56) 8%, rgb(59, 161, 55));
+  --footer-color: linear-gradient(135deg, rgb(210, 66, 56) 8%, rgb(59, 161, 55));
+  --horiz-color: #fad6d6;
+  --table-color: #d44949;
+  --active-color: #c42424;
+  --hover-color: #c42424;
+}
+
+/* Сброс стандартных стилей браузера */
+* {
+  box-sizing: border-box;             /* Учитываем padding и border в ширине */
+  margin: 0;                          /* Убираем внешние отступы */
+  padding: 0;                         /* Убираем внутренние отступы */
+  font-family: "Sansation", sans-serif; /* Основной шрифт */
+}
+
+/* Подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&family=Sansation:wght@700&display=swap');
+
+/* ========================================
+   ОСНОВНАЯ СТРУКТУРА СТРАНИЦЫ
+   ======================================== */
+
+/* Тело страницы */
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; /* Современный шрифт */
+  color: var(--text-primary);         /* Основной цвет текста */
+  min-height: 100vh;                  /* Минимальная высота на весь экран */
+  overflow-x: hidden;                 /* Скрываем горизонтальную прокрутку */
+  background-color: #f5f7fa;          /* Задний фон страницы */
+  
+  /* Градиентный фон страницы */
+  background-color: #d6736c;
+  background-image: linear-gradient(338.28deg, #60aa5d 14.5%, rgba(241, 191, 213, 0) 65.81%);
+}
+
+/* Основной контейнер страницы */
+.page-wrapper {
+  max-width: 1200px;                  /* Максимальная ширина контента */
+  margin: 0 auto;                     /* Центрирование по горизонтали */
+  padding: 20px;                      /* Внутренние отступы */
+  display: flex;                      /* Flexbox для вертикального расположения */
+  flex-direction: column;             /* Вертикальное направление */
+  gap: 5px;                           /* Расстояние между дочерними элементами */
+}
+
+/* Обертка страницы */
+.pagewrap {
+  display: flex;                      /* Flexbox для вертикального расположения */
+  flex-direction: column;             /* Вертикальное направление */
+  height: 100vh;                      /* Высота на весь экран */
+}
+
+/* ========================================
+   ШАПКА СТРАНИЦЫ
+   ======================================== */
+
+/* Верхний колонтитул страницы */
+header {
+  display: flex;                      /* Flexbox для расположения элементов */
+  justify-content: space-between;     /* Распределение пространства между элементами */
+  align-items: center;                /* Вертикальное выравнивание по центру */
+  height: 50px;                       /* Фиксированная высота */
+  background: #179428;                /* Зеленый фон */
+  border-bottom: 2px solid #000;      /* Черная нижняя граница */
+  padding: 0 2px;                     /* Горизонтальные отступы */
+  z-index: 1000;                      /* Поверх других элементов */
+}
+
+/* Левая часть шапки */
+.header-left {
+  display: flex;                      /* Flexbox для расположения элементов */
+  align-items: center;                /* Вертикальное выравнивание по центру */
+  height: 100%;                       /* Занимаем всю высоту шапки */
+}
+
+/* Логотип */
+#logo {
+  height: 45px;                       /* Высота логотипа */
+}
+
+/* Информация о сайте */
+.site-info {
+  display: flex;                      /* Flexbox для расположения элементов */
+  flex-direction: column;             /* Вертикальное направление */
+  height: 100%;                       /* Занимаем всю высоту шапки */
+  justify-content: center;            /* Вертикальное выравнивание */
+}
+
+/* Название сайта */
+.site-name {
+  font-size: 22px;                    /* Размер шрифта */
+  color: #fff;                        /* Белый цвет текста */
+  font-family: "Sansation", sans-serif; /* Шрифт Sansation */
+  font-weight: 700;                   /* Жирный шрифт */
+  font-style: normal;                 /* Обычный стиль */
+  text-decoration: underline;         /* Подчеркивание */
+  text-underline-offset: 6px;         /* Отступ подчеркивания */
+  text-decoration-color: #ff0000;     /* Красный цвет подчеркивания */
+}
+
+/* Кнопка добавления в шапке */
+.header_add_button {
+  display: flex;                      /* Flexbox для расположения элементов */
+  flex-direction: column;             /* Вертикальное направление */
+  height: 100%;                       /* Занимаем всю высоту шапки */
+  justify-content: center;            /* Вертикальное выравнивание */
+}
+
+/* Правая часть шапки */
+.header-right {
+  display: flex;                      /* Flexbox для расположения элементов */
+  align-items: center;                /* Вертикальное выравнивание по центру */
+}
+
+/* ========================================
+   ПОЛЕ ПОИСКА
+   ======================================== */
+
+/* Форма поиска */
+.search-form {
+  display: flex;                      /* Flexbox для расположения элементов */
+  align-items: center;                /* Вертикальное выравнивание по центру */
+  position: relative;                 /* Для позиционирования кнопки очистки */
+}
+
+/* Поле ввода поиска */
+.search-input {
+  padding: 10px 12px;                 /* Внутренние отступы */
+  border: none;                       /* Без рамки */
+  border-radius: 20px;                /* Скругленные углы */
+  outline: none;                      /* Без контура */
+  width: 215px;                       /* Начальная ширина */
+  transition: width 0.3s;             /* Плавное изменение ширины */
+}
+
+/* Поле поиска при фокусе */
+.search-input:focus {
+  width: 350px;                       /* Увеличенная ширина при фокусе */
+}
+
+/* Текстовое поле */
+.text-field {
+  margin-bottom: 0;                   /* Убираем отступ снизу */
+}
+
+/* Метка текстового поля */
+.text-field__label {
+  display: block;                     /* Блочное отображение */
+  margin-bottom: 0.25rem;             /* Отступ снизу */
+}
+
+/* Ввод текстового поля */
+.text-field__input {
+  display: block;                     /* Блочное отображение */
+  width: 300px;                       /* Ширина поля */
+  height: 32px;                       /* Высота поля */
+  padding: 0.375rem 0.75rem;          /* Внутренние отступы */
+  font-family: inherit;               /* Наследование шрифта */
+  font-size: 1rem;                    /* Размер шрифта */
+  font-weight: 400;                   /* Обычная жирность */
+  line-height: 1.5;                   /* Межстрочный интервал */
+  color: #212923;                     /* Цвет текста */
+  background-color: #fff;             /* Белый фон */
+  background-clip: padding-box;       /* Обрезка фона */
+  border: 1px solid #bdbdbd;          /* Серая граница */
+  border-radius: 20px;                /* Скругленные углы */
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, width 0.3s;
+  -webkit-appearance: none;           /* Убираем стандартный вид */
+  -moz-appearance: none;              /* Убираем стандартный вид */
+  appearance: none;                   /* Убираем стандартный вид */
+}
+
+/* Текстовое поле при фокусе */
+.text-field__input:focus {
+  width: 350px;                       /* Увеличенная ширина */
+  color: #212922;                     /* Цвет текста */
+  background-color: #fff;             /* Белый фон */
+  border-color: #34db42;              /* Зеленая граница */
+  outline: 0;                         /* Без контура */
+  box-shadow: 0 0 0 0.2rem rgba(57, 219, 52, 0.25); /* Зеленая тень */
+}
+
+/* Плейсхолдер текстового поля */
+.text-field__input::placeholder {
+  color: #212922;                     /* Цвет текста */
+  opacity: 0.4;                       /* Полупрозрачность */
+}
+
+/* Текстовое поле с иконкой */
+.text-field__icon {
+  position: relative;                 /* Для позиционирования иконки */
+}
+
+/* Ввод с иконкой */
+.text-field__icon .text-field__input {
+  padding-right: 2.5rem;              /* Отступ справа для иконки */
+}
+
+/* Иконка текстового поля */
+.text-field__aicon {
+  position: absolute;                 /* Абсолютное позиционирование */
+  display: flex;                      /* Flexbox для центрирования */
+  align-items: center;                /* Вертикальное выравнивание */
+  top: 0;                             /* Позиция сверху */
+  bottom: 0;                          /* Позиция снизу */
+  right: 0.875rem;                    /* Позиция справа */
+  width: 1rem;                        /* Ширина иконки */
+  cursor: pointer;                    /* Курсор-указатель */
+  color: #bdbdbd;                     /* Серый цвет */
+  transition: color 0.15s ease-in-out; /* Плавное изменение цвета */
+  background: none;                   /* Прозрачный фон */
+  border: none;                       /* Без рамки */
+  padding: 0;                         /* Без отступов */
+}
+
+/* Иконка при наведении */
+.text-field__aicon:hover {
+  color: rgb(7, 112, 33);             /* Зеленый цвет */
+}
+
+/* Кнопка очистки */
+.clear-button {
+  position: absolute;                 /* Абсолютное позиционирование */
+  right: 38px;                        /* Позиция справа */
+  top: 0;                             /* Позиция сверху */
+  bottom: 0;                          /* Позиция снизу */
+  height: 16px;                       /* Высота кнопки */
+  width: 16px;                        /* Ширина кнопки */
+  margin: auto;                       /* Автоматические отступы */
+  cursor: pointer;                    /* Курсор-указатель */
+  color: #6c757d;                     /* Серый цвет */
+  opacity: 0.7;                       /* Полупрозрачность */
+  transition: opacity 0.2s, color 0.2s; /* Плавные переходы */
+  z-index: 1;                         /* Поверх других элементов */
+  display: flex;                      /* Flexbox для центрирования */
+  align-items: center;                /* Вертикальное выравнивание */
+  justify-content: center;            /* Горизонтальное выравнивание */
+  border-radius: 50%;                 /* Круглая форма */
+  background-color: transparent;      /* Прозрачный фон */
+  font-size: 12px;                    /* Размер шрифта */
+  line-height: 1;                     /* Межстрочный интервал */
+  border: none;                       /* Без рамки */
+}
+
+/* Кнопка очистки при наведении */
+.clear-button:hover {
+  opacity: 1;                         /* Полная непрозрачность */
+  color: #dc3545;                     /* Красный цвет */
+  background-color: rgba(220, 53, 69, 0.1); /* Светло-красный фон */
+}
+
+/* Псевдоэлемент кнопки очистки */
+.clear-button:before {
+  content: 'X';                       /* Символ X */
+  font-weight: bold;                  /* Жирный шрифт */
+}
+
+/* ========================================
+   ОСНОВНОЙ КОНТЕЙНЕР
+   ======================================== */
+
+/* Основной контейнер */
+.main-container {
+  display: flex;                      /* Flexbox для расположения */
+  flex: 1;                            /* Занимает все доступное пространство */
+}
+
+/* ========================================
+   БОКОВОЕ МЕНЮ
+   ======================================== */
+
+/* Боковая панель */
+.sidebar {
+  width: 40px;                        /* Начальная ширина */
+  background: var(--sidebar-color);   /* Градиентный фон */
+  transition: width 0.3s;             /* Плавное изменение ширины */
+  overflow: hidden;                   /* Скрытие переполнения */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.397); /* Тень справа */
+}
+
+/* Открытая боковая панель */
+.sidebar.open {
+  width: 200px;                       /* Ширина при открытии */
+}
+
+/* Кнопка меню */
+.menu-button {
+  background: none;                   /* Прозрачный фон */
+  border: none;                       /* Без рамки */
+  color: rgb(255, 255, 255);          /* Белый цвет */
+  font-size: 18px;                    /* Размер шрифта */
+  cursor: pointer;                    /* Курсор-указатель */
+  transition: background-color 0.3s;  /* Плавное изменение фона */
+  height: 40px;                       /* Фиксированная высота */
+  width: 40px;                        /* Фиксированная ширина */
+}
+
+/* Кнопка меню при наведении */
+.menu-button:hover {
+  background-color: rgba(255, 255, 255, 0.171); /* Полупрозрачный белый фон */
+}
+
+/* Навигация боковой панели */
+.sidebar-nav ul {
+  list-style: none;                   /* Убираем маркеры списка */
+  padding: 0;                         /* Убираем отступы */
+  margin: 0;                          /* Убираем отступы */
+}
+
+/* Элементы навигации */
+.sidebar-nav li a {
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  padding: 0;                         /* Без отступов */
+  font-size: 17px;                    /* Размер шрифта */
+  color: #000;                        /* Черный цвет текста */
+  text-decoration: none;              /* Без подчеркивания */
+  white-space: nowrap;                /* Запрет переноса строк */
+  transition: background-color 0.3s;  /* Плавное изменение фона */
+  position: relative;                 /* Для позиционирования */
+  height: 40px;                       /* Фиксированная высота */
+  border-bottom: 1px solid #000;      /* Нижняя граница */
+  border-radius: 8px;                 /* Скругленные углы */
+}
+
+/* Элементы навигации при наведении */
+.sidebar-nav li a:hover {
+  background-color: var(--hover-color); /* Цвет фона при наведении */
+  border-radius: 8px;                 /* Скругленные углы */
+}
+
+/* Активный элемент навигации */
+.sidebar-nav li a.active {
+  background-color: var(--active-color); /* Цвет активного фона */
+  border-radius: 8px;                 /* Скругленные углы */
+}
+
+/* Иконки навигации */
+.sidebar-nav li a i {
+  font-size: 20px;                    /* Размер иконки */
+  position: absolute;                 /* Абсолютное позиционирование */
+  left: 11px;                         /* Позиция слева */
+  width: 18px;                        /* Ширина иконки */
+  text-align: center;                 /* Выравнивание по центру */
+  display: flex;                      /* Flexbox для центрирования */
+  align-items: center;                /* Вертикальное выравнивание */
+  justify-content: center;            /* Горизонтальное выравнивание */
+}
+
+/* Текст навигации */
+.nav-text {
+  margin-left: 40px;                  /* Отступ слева */
+  opacity: 0;                         /* Начальная прозрачность */
+  transition: opacity 0.3s;           /* Плавное появление */
+  height: 100%;                       /* Высота 100% */
+  display: flex;                      /* Flexbox для центрирования */
+  align-items: center;                /* Вертикальное выравнивание */
+}
+
+/* Текст навигации в открытом состоянии */
+.sidebar.open .nav-text {
+  opacity: 1;                         /* Полная непрозрачность */
+}
+
+/* ========================================
+   ОСНОВНОЙ КОНТЕНТ
+   ======================================== */
+
+/* Основное содержимое */
+.content {
+  flex: 1;                            /* Занимает все доступное пространство */
+  overflow-y: auto;                   /* Вертикальная прокрутка при необходимости */
+  padding: 2px;                       /* Внутренние отступы */
+  background-color: #f5f7fa;          /* Светло-серый фон */
+}
+
+/* ========================================
+   ФУТЕР
+   ======================================== */
+
+/* Нижний колонтитул */
+.app-footer {
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  justify-content: space-between;     /* Распределение пространства */
+  height: 25px;                       /* Фиксированная высота */
+  background: var(--footer-color);    /* Градиентный фон */
+  border-top: 2px solid #000;         /* Верхняя граница */
+  padding: 0 10px;                    /* Горизонтальные отступы */
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1); /* Тень сверху */
+}
+
+/* Левая часть футера */
+.footer-left {
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+}
+
+/* Центральная часть футера */
+.footer-center {
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  font-weight: bold;                  /* Жирный шрифт */
+  text-transform: uppercase;          /* Заглавные буквы */
+  font-size: 20px;                    /* Размер шрифта */
+  color: #000;                      /* Цвет текста */
+}
+
+/* Кнопка выхода */
+.logout-button {
+  background: none;                   /* Прозрачный фон */
+  border: 1px solid #000;             /* Черная граница */
+  color: #000;                        /* Черный цвет текста */
+  padding: 2px 8px;                   /* Внутренние отступы */
+  border-radius: 3px;                 /* Скругленные углы */
+  cursor: pointer;                    /* Курсор-указатель */
+  font-size: 11px;                    /* Размер шрифта */
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  gap: 5px;                           /* Расстояние между элементами */
+  transition: all 0.3s;               /* Плавные переходы */
+}
+
+/* Кнопка выхода при наведении */
+.logout-button:hover {
+  background-color: #000;             /* Черный фон */
+  color: white;                       /* Белый текст */
+}
+
+/* ========================================
+   КНОПКА ДОБАВЛЕНИЯ
+   ======================================== */
+
+/* Контейнер кнопки добавления */
+.add-ticket-container {
+  margin-bottom: 1px;                 /* Отступ снизу */
+  text-align: right;                  /* Выравнивание по правому краю */
+  margin-left: 10px;                  /* Отступ слева */
+}
+
+/* Кнопка добавления */
+.add-ticket-btn {
+  display: inline-flex;               /* Flexbox в строке */
+  align-items: center;                /* Вертикальное выравнивание */
+  gap: 8px;                           /* Расстояние между элементами */
+  background-color: #12b92e;          /* Зеленый фон */
+  color: white;                       /* Белый текст */
+  border: none;                       /* Без рамки */
+  padding: 4px 6px;                   /* Внутренние отступы */
+  border-radius: 5px;                 /* Скругленные углы */
+  font-weight: bold;                  /* Жирный шрифт */
+  cursor: pointer;                    /* Курсор-указатель */
+  transition: background-color 0.3s;  /* Плавное изменение фона */
+}
+
+/* Кнопка добавления при наведении */
+.add-ticket-btn:hover {
+  background-color: #0fa729;          /* Темно-зеленый фон */
+}
+
+/* Иконка кнопки добавления */
+.add-ticket-btn i {
+  font-size: 16px;                    /* Размер иконки */
+}
+
+/* ========================================
+   ОСНОВНЫЕ СТИЛИ ТАБЛИЦ
+   ======================================== */
+
+/* Основная таблица */
+#sort_table {
+  width: 100%;                        /* Полная ширина */
+  border-collapse: collapse;          /* Слияние границ */
+  background-color: rgb(238, 238, 238); /* Серый фон */
+  border-radius: 8px;                 /* Скругленные углы */
+  overflow: hidden;                   /* Скрытие переполнения */
+  margin-bottom: 0px;                 /* Отступ снизу */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Легкая тень */
+}
+
+/* Заголовки таблицы */
+#sort_table th {
+  background: var(--table-color);     /* Цвет фона заголовков */
+  color: white;                       /* Белый текст */
+  padding: 4px 10px;                  /* Внутренние отступы */
+  text-align: left;                   /* Выравнивание по левому краю */
+  cursor: pointer;                    /* Курсор-указатель */
+  position: relative;                 /* Для позиционирования иконки сортировки */
+  border: 1px solid #ddd;             /* Граница ячеек */
+}
+
+/* Заголовки таблицы при наведении */
+#sort_table th:hover {
+  background-color: #b40e0e;          /* Темно-красный фон */
+}
+
+/* Первый заголовок таблицы */
+th:first-child {
+  padding: 4px 12px;                  /* Увеличенные отступы */
+}
+
+/* Иконка сортировки в заголовках */
+#sort_table th::after {
+  content: '\f0dc';                   /* Иконка сортировки Font Awesome */
+  font-family: 'Font Awesome 6 Free'; /* Шрифт иконок */
+  font-weight: 900;                   /* Жирная иконка */
+  position: absolute;                 /* Абсолютное позиционирование */
+  right: 10px;                        /* Позиция справа */
+  opacity: 0.5;                       /* Полупрозрачность */
+}
+
+/* Иконка сортировки по возрастанию */
+#sort_table th.sort-asc::after {
+  content: '\f0de';                   /* Иконка стрелки вверх */
+  opacity: 1;                         /* Полная непрозрачность */
+}
+
+/* Иконка сортировки по убыванию */
+#sort_table th.sort-desc::after {
+  content: '\f0dd';                   /* Иконка стрелки вниз */
+  opacity: 1;                         /* Полная непрозрачность */
+}
+
+/* Ячейки таблицы */
+#sort_table td {
+  padding: 5px 8px;  /* Увеличить отступы */
+  border-bottom: 1px solid #eee;      /* Нижняя граница */
+  text-align: left;                   /* Выравнивание по левому краю */
+  border: 1px solid #d8d8d8;          /* Граница ячеек */
+}
+
+/* Последняя строка таблицы */
+#sort_table tr:last-child td {
+  border-bottom: none;                /* Убираем нижнюю границу */
+}
+
+/* Строки тела таблицы */
+#sort_table tbody tr{
+  background-color: #ffe9e9;          /* Светло-розовый фон */
+}
+
+/* Строки таблицы при наведении */
+#sort_table tbody tr:hover {
+  background-color: #fadede;          /* Розовый фон при наведении */
+}
+
+/* РЕШЕНИЕ: Сбросить все hover эффекты для некликабельных строк */
+table#sort_table tbody tr.non-clickable-row:hover td,
+table#sort_table tbody tr.non-clickable-row:hover td:first-child,
+table#sort_table tbody tr.non-clickable-row:hover td:last-child,
+table#sort_table tbody tr.non-clickable-row:hover td:nth-child(n) {
+    background-color: #ffe9e9 !important;
+    cursor: default !important;
+}
+
+table#sort_table tbody tr.non-clickable-row:hover {
+    background-color: #ffe9e9 !important;
+}
+
+/* Центрирование заголовков */
+.th-center {
+  text-align: center;                 /* Выравнивание по центру */
+}
+
+/* Выравнивание заголовков по правому краю */
+.th-right {
+  text-align: right;                  /* Выравнивание по правому краю */
+}
+
+/* Сообщение об отсутствии данных */
+.no-data {
+  text-align: center;                 /* Выравнивание по центру */
+  font-style: italic;                 /* Курсивный шрифт */
+  color: #999;                        /* Серый цвет */
+  padding: 20px;                      /* Внутренние отступы */
+}
+
+/* Низкий запас */
+.low-stock {
+  background-color: rgba(231, 76, 60, 0.1) !important; /* Светло-красный фон */
+}
+
+/* Кнопка действия */
+.action-button {
+    background-color: #3498db;        /* Синий фон */
+    color: white;                     /* Белый текст */
+    border: none;                     /* Без рамки */
+    padding: 6px 12px;                /* Внутренние отступы */
+    border-radius: 4px;               /* Скругленные углы */
+    cursor: pointer;                  /* Курсор-указатель */
+    font-size: 12px;                  /* Размер шрифта */
+    transition: background-color 0.3s; /* Плавное изменение фона */
+}
+
+/* Кнопка действия при наведении */
+.action-button:hover {
+    background-color: #2980b9;        /* Темно-синий фон */
+}
+
+/* ========================================
+   ГОРИЗОНТАЛЬНОЕ МЕНЮ
+   ======================================== */
+
+/* Базовое горизонтальное меню */
+.horizontal-menu-basic {
+  background: var(--horiz-color);     /* Цвет фона */
+  height: 40px;                       /* Фиксированная высота */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Тень */
+  overflow: hidden;                   /* Скрытие переполнения */
+  border-radius: 8px;                 /* Скругленные углы */
+  margin: 3px auto;                   /* Центрирование с отступами */
+  width: 90%;                         /* Ширина 90% */
+}
+
+/* Список горизонтального меню */
+.horizontal-menu-basic ul {
+  list-style: none;                   /* Убираем маркеры списка */
+  margin: 0;                          /* Убираем отступы */
+  padding: 0;                         /* Убираем отступы */
+  display: flex;                      /* Flexbox для горизонтального расположения */
+  height: 100%;                       /* Высота 100% */
+  justify-content: center;            /* Выравнивание по центру */
+}
+
+/* Элементы горизонтального меню */
+.horizontal-menu-basic li {
+  height: 100%;                       /* Высота 100% */
+  position: relative;                 /* Для позиционирования */
+  flex: 1;                            /* Равное распределение пространства */
+}
+
+/* Ссылки горизонтального меню */
+.horizontal-menu-basic a {
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  justify-content: center;            /* Горизонтальное выравнивание */
+  color: #000;                        /* Черный текст */
+  text-decoration: none;              /* Без подчеркивания */
+  height: 100%;                       /* Высота 100% */
+  transition: background-color 0.3s;  /* Плавное изменение фона */
+  font-size: 16px;                    /* Размер шрифта */
+  gap: 8px;                           /* Расстояние между элементами */
+  border-right: 1px solid #000;       /* Правая граница */
+  border-radius: 8px;                 /* Скругленные углы */
+}
+
+/* Последняя ссылка меню */
+.horizontal-menu-basic li:last-child a {
+  border-right: none;                 /* Убираем правую границу */
+}
+
+/* Ссылки меню при наведении */
+.horizontal-menu-basic a:hover {
+  background-color: #d47474;          /* Красный фон при наведении */
+  border-radius: 8px;                 /* Скругленные углы */
+}
+
+/* Активная ссылка меню */
+.horizontal-menu-basic a.active {
+  background-color: #d47474;          /* Красный фон */
+  border-radius: 8px;                 /* Скругленные углы */
+  color: #fff;                        /* Белый текст */
+}
+
+/* Иконки горизонтального меню */
+.horizontal-menu-basic a i {
+  font-size: 16px;                    /* Размер иконок */
+}
+
+/* Всплывающие подсказки */
+.horizontal-menu-basic a[title]:hover::after {
+  content: attr(title);               /* Текст из атрибута title */
+  position: absolute;                 /* Абсолютное позиционирование */
+  bottom: -30px;                      /* Позиция снизу */
+  left: 50%;                          /* Позиция слева 50% */
+  transform: translateX(-50%);        /* Сдвиг для центрирования */
+  background-color: rgba(0, 0, 0, 0.8); /* Черный полупрозрачный фон */
+  color: white;                       /* Белый текст */
+  padding: 5px 10px;                  /* Внутренние отступы */
+  border-radius: 4px;                 /* Скругленные углы */
+  font-size: 12px;                    /* Размер шрифта */
+  white-space: nowrap;                /* Запрет переноса строк */
+  z-index: 1000;                      /* Поверх других элементов */
+}
+
+/* ========================================
+   ФИЛЬТРЫ
+   ======================================== */
+
+/* Контейнер фильтра */
+.div-filter-container {
+  background-color: #ffe9e9;          /* Светло-розовый фон */
+  border-radius: 8px;                 /* Скругленные углы */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Тень */
+  padding: 3px;                       /* Внутренние отступы */
+  margin-bottom: 2px;                 /* Отступ снизу */
+}
+
+/* Форма фильтра */
+.filter-form {
+  display: flex;                      /* Flexbox для расположения */
+  flex-wrap: wrap;                    /* Перенос на новую строку */
+  gap: 15px;                          /* Расстояние между элементами */
+  align-items: flex-end;              /* Выравнивание по низу */
+}
+
+/* Группа формы фильтра */
+.filter-form .form-group {
+  flex: 1;                            /* Равное распределение пространства */
+  min-width: 200px;                   /* Минимальная ширина */
+}
+
+/* Метки фильтра */
+.filter-form label {
+  display: block;                     /* Блочное отображение */
+  margin-bottom: 5px;                 /* Отступ снизу */
+  font-weight: bold;                  /* Жирный шрифт */
+  color: #000;                        /* Черный цвет */
+}
+
+/* Поля ввода фильтра */
+.filter-form input,
+.filter-form select {
+  width: 100%;                        /* Полная ширина */
+  padding: 8px 12px;                  /* Внутренние отступы */
+  border: 1px solid #ddd;             /* Серая граница */
+  border-radius: 8px;                 /* Скругленные углы */
+  box-sizing: border-box;             /* Учет padding в ширине */
+}
+
+/* Кнопка поиска фильтра */
+.filter-form .btn-search,
+.filter-form .btn-reset {
+    padding: 8px 15px;                /* Внутренние отступы */
+    border: none;                     /* Без рамки */
+    border-radius: 4px;               /* Скругленные углы */
+    cursor: pointer;                  /* Курсор-указатель */
+    font-weight: bold;                /* Жирный шрифт */
+    transition: background-color 0.3s; /* Плавное изменение фона */
+}
+
+/* Кнопка поиска */
+.filter-form .btn-search {
+    background-color: #3498db;        /* Синий фон */
+    color: white;                     /* Белый текст */
+}
+
+/* Кнопка поиска при наведении */
+.filter-form .btn-search:hover {
+    background-color: #2980b9;        /* Темно-синий фон */
+}
+
+/* Кнопка сброса */
+.filter-form .btn-reset {
+    background-color: #95a5a6;        /* Серый фон */
+    color: white;                     /* Белый текст */
+}
+
+/* Кнопка сброса при наведении */
+.filter-form .btn-reset:hover {
+    background-color: #7f8c8d;        /* Темно-серый фон */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ СТАТУСОВ
+   ======================================== */
+
+/* Общие стили для бейджей статусов */
+.status-badge {
+    display: inline-flex;               /* Flexbox в строке */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 6px;                           /* Расстояние между элементами */
+    padding: 6px 12px;                  /* Внутренние отступы */
+    border-radius: 20px;                /* Скругленные углы */
+    font-size: 0.85em;                  /* Уменьшенный размер шрифта */
+    font-weight: 500;                   /* Средняя жирность */
+    white-space: nowrap;                /* Запрет переноса строк */
+    transition: all 0.3s ease;          /* Плавные переходы */
+    border: 1px solid transparent;      /* Прозрачная граница */
+}
+
+/* Иконки статусов */
+.status-badge i {
+    font-size: 0.8em;                   /* Уменьшенный размер иконок */
+}
+
+/* СТАТУСЫ ДЛЯ ЗАЯВОК */
+/* Новое - фиолетовый */
+.status-new {
+    background-color: rgba(111, 66, 193, 0.15); /* Светло-фиолетовый фон */
+    color: #6f42c1;                     /* Фиолетовый текст */
+    border-color: #6f42c1;              /* Фиолетовая граница */
+}
+.status-new i {
+    color: #6f42c1 !important;          /* Фиолетовые иконки */
+}
+
+/* Назначена - синий */
+.status-assigned {
+    background-color: rgba(23, 162, 184, 0.15); /* Светло-синий фон */
+    color: #0d6775;                     /* Темно-синий текст */
+    border-color: #2a6e79;              /* Синяя граница */
+}
+
+.status-assigned i {
+    color: #0d6775 !important;          /* Темно-синие иконки */
+}
+
+/* Принято - зеленый */
+.status-accepted {
+    background-color: rgba(40, 167, 69, 0.2); /* Светло-зеленый фон */
+    color: #043f12;                     /* Темно-зеленый текст */
+    border-color: #28a745;              /* Зеленая граница */
+}
+
+.status-accepted i {
+    color: #155724 !important;          /* Темно-зеленые иконки */
+}
+
+/* Отложено - желтый */
+.status-paused {
+    background-color: rgba(255, 192, 2, 0.308); /* Светло-желтый фон */
+    color: #574203;                     /* Темно-желтый текст */
+    border-color: #ffc107;              /* Желтая граница */
+}
+
+.status-paused i {
+    color: #856404 !important;          /* Темно-желтые иконки */
+}
+
+/* Согласуется - бирюзовый */
+.status-approval {
+    background-color: rgba(32, 201, 151, 0.15); /* Светло-бирюзовый фон */
+    color: #20c997;                     /* Бирюзовый текст */
+    border-color: #20c997;              /* Бирюзовая граница */
+}
+
+.status-approval i {
+    color: #20c997 !important;          /* Бирюзовые иконки */
+}
+
+/* Продолжить др. специалисту - оранжевый */
+.status-redirected {
+    background-color: rgba(253, 126, 20, 0.15); /* Светло-оранжевый фон */
+    color: #fd7e14;                     /* Оранжевый текст */
+    border-color: #fd7e14;              /* Оранжевая граница */
+}
+
+.status-redirected i {
+    color: #fd7e14 !important;          /* Оранжевые иконки */
+}
+
+/* Выполнено - темно-зеленый */
+.status-completed {
+    background-color: rgba(40, 167, 69, 0.2); /* Светло-зеленый фон */
+    color: #155724;                     /* Темно-зеленый текст */
+    border-color: #28a745;              /* Зеленая граница */
+}
+
+.status-completed i {
+    color: #155724 !important;          /* Темно-зеленые иконки */
+}
+
+/* Отклонено - красный */
+.status-rejected {
+    background-color: rgba(220, 53, 69, 0.15); /* Светло-красный фон */
+    color: #721c24;                     /* Темно-красный текст */
+    border-color: #dc3545;              /* Красная граница */
+}
+
+.status-rejected i {
+    color: #721c24 !important;          /* Темно-красные иконки */
+}
+
+/* СТАТУСЫ ДЛЯ ОБОРУДОВАНИЯ */
+/* В работе и Активный (для статуса пользователи и сервисы) - ярко-зеленый */
+.status-active {
+    background-color: rgba(40, 167, 69, 0.2); /* Светло-зеленый фон */
+    color: #043f12;                     /* Темно-зеленый текст */
+    border-color: #28a745;              /* Зеленая граница */
+}
+
+.status-active i {
+    color: #155724 !important;          /* Темно-зеленые иконки */
+}
+
+/* Списано и завершен (для статуса сервисы) - красный */
+.status-finished {
+    background-color: rgba(220, 53, 69, 0.15); /* Светло-красный фон */
+    color: #721c24;                     /* Темно-красный текст */
+    border-color: #dc3545;              /* Красная граница */
+}
+
+.status-finished i {
+    color: #721c24 !important;          /* Темно-красные иконки */
+}
+
+/* На складе - синий */
+.status-stock {
+    background-color: rgba(52, 152, 219, 0.2); /* Светло-синий фон */
+    color: #1a5276;                     /* Темно-синий текст */
+    border-color: #1a5276;              /* Темно-синяя граница */
+}
+
+.status-stock i {
+    color: #1a5276 !important;          /* Темно-синие иконки */
+}
+
+/* СТАТУСЫ ДЛЯ ПОЛЬЗОВАТЕЛЕЙ */
+/* Декретный отпуск - фиолетовый */
+.status-maternity {
+    background-color: rgba(111, 66, 193, 0.15); /* Светло-фиолетовый фон */
+    color: #6f42c1;                     /* Фиолетовый текст */
+    border-color: #6f42c1;              /* Фиолетовая граница */
+}
+
+.status-maternity i {
+    color: #6f42c1 !important;          /* Фиолетовые иконки */
+}
+
+/* Уволен - серый/красный */
+.status-fired {
+    background-color: rgba(220, 53, 69, 0.15); /* Светло-красный фон */
+    color: #721c24;                     /* Темно-красный текст */
+    border-color: #dc3545;              /* Красная граница */
+}
+
+.status-fired i {
+    color: #721c24 !important;          /* Темно-красные иконки */
+}
+
+/* СТАТУСЫ ДЛЯ СЕРВИСОВ */
+/* В ожидании - оранжевый */
+.status-pending {
+    background-color: rgba(255, 192, 2, 0.308); /* Светло-желтый фон */
+    color: #574203;                     /* Темно-желтый текст */
+    border-color: #ffc107;              /* Желтая граница */
+}
+
+.status-pending i {
+    color: #856404 !important;          /* Темно-желтые иконки */
+}
+
+/* Неактивно - синий */
+.status-inactive {
+    background-color: rgba(52, 152, 219, 0.2); /* Светло-синий фон */
+    color: #1a5276;                     /* Темно-синий текст */
+    border-color: #1a5276;              /* Темно-синяя граница */
+}
+
+.status-inactive i {
+    color: #1a5276 !important;          /* Темно-синие иконки */
+}
+
+/* СТАТУСЫ ДЛЯ ДОГОВОРОВ */
+/* Просрочен - красный */
+.status-expired {
+    background-color: rgba(220, 53, 69, 0.15); /* Светло-красный фон */
+    color: #721c24;                     /* Темно-красный текст */
+    border-color: #dc3545;              /* Красная граница */
+}
+
+.status-expired i {
+    color: #721c24 !important;          /* Темно-красные иконки */
+}
+
+/* Будущее - голубой */
+.status-future {
+    background-color: #6ae3f8b0;        /* Светло-голубой фон */
+    color: #10363d;                     /* Темно-голубой текст */
+    border-color: #10363d;              /* Темно-голубая граница */
+}
+
+.status-future i {
+    color: #10363d !important;          /* Темно-голубые иконки */
+}
+
+/* Неизвестный статус - серый */
+.status-unknown {
+    background-color: rgba(108, 117, 125, 0.15); /* Светло-серый фон */
+    color: #6c757d;                     /* Серый текст */
+    border-color: #6c757d;              /* Серая граница */
+}
+
+.status-unknown i {
+    color: #6c757d !important;          /* Серые иконки */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ВРЕМЕНИ
+   ======================================== */
+
+/* Выполнено вовремя */
+.time-completed {
+    color: #28a745;                     /* Зеленый цвет */
+    font-weight: 500;                   /* Средняя жирность */
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 6px;                           /* Расстояние между элементами */
+}
+
+.time-completed i {
+    color: #28a745 !important;          /* Зеленые иконки */
+    font-size: 0.8em;                   /* Уменьшенный размер */
+}
+
+/* Просрочено */
+.time-overdue {
+    color: #dc3545;                     /* Красный цвет */
+    font-weight: bold;                  /* Жирный шрифт */
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 6px;                           /* Расстояние между элементами */
+}
+
+.time-overdue i {
+    color: #dc3545 !important;          /* Красные иконки */
+    font-size: 0.8em;                   /* Уменьшенный размер */
+}
+
+/* Критическое время */
+.time-critical {
+    color: #dc3545;                     /* Красный цвет */
+    font-weight: bold;                  /* Жирный шрифт */
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 6px;                           /* Расстояние между элементами */
+}
+
+.time-critical i {
+    color: #dc3545 !important;          /* Красные иконки */
+    font-size: 0.8em;                   /* Уменьшенный размер */
+}
+
+/* Предупреждение по времени */
+.time-warning {
+    color: #ffc107;                     /* Желтый цвет */
+    font-weight: 500;                   /* Средняя жирность */
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 6px;                           /* Расстояние между элементами */
+}
+
+.time-warning i {
+    color: #ffc107 !important;          /* Желтые иконки */
+    font-size: 0.8em;                   /* Уменьшенный размер */
+}
+
+/* Нормальное время */
+.time-normal {
+    color: #28a745;                     /* Зеленый цвет */
+    font-weight: 500;                   /* Средняя жирность */
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 6px;                           /* Расстояние между элементами */
+}
+
+.time-normal i {
+    color: #28a745 !important;          /* Зеленые иконки */
+    font-size: 0.8em;                   /* Уменьшенный размер */
+}
+
+/* Индикатор срочной заявки */
+.urgent-indicator {
+    margin-left: 8px;                   /* Отступ слева */
+    font-size: 16px;                    /* Размер иконки */
+    animation: pulse 2s infinite;       /* Анимация пульсации */
+    order: 2;                           /* Порядок в flex-контейнере */
+}
+
+/* Анимация пульсации */
+@keyframes pulse {
+    0% {
+        transform: scale(1);            /* Нормальный размер */
+        opacity: 1;                     /* Полная непрозрачность */
+    }
+    50% {
+        transform: scale(1.2);          /* Увеличенный размер */
+        opacity: 0.8;                   /* Полупрозрачность */
+    }
+    100% {
+        transform: scale(1);            /* Нормальный размер */
+        opacity: 1;                     /* Полная непрозрачность */
+    }
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ЗАЯВОК
+   ======================================== */
+
+/* Содержимое ячеек заявок */
+.cell-content {
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  gap: 10px;                          /* Расстояние между элементами */
+}
+
+/* Иконка истории */
+.history-icon {
+    cursor: pointer;                    /* Курсор-указатель */
+    font-size: 14px;                    /* Размер иконки */
+    border-radius: 3px;                 /* Скругленные углы */
+    transition: all 0.3s ease;          /* Плавные переходы */
+    order: 1;                           /* Порядок в flex-контейнере */
+}
+
+/* Номер заявки */
+.ticket-number {
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 600;                   /* Полужирный шрифт */
+    font-size: 14px;                    /* Размер шрифта */
+    order: 0;                           /* Порядок в flex-контейнере */
+}
+
+/* Организационная структура */
+.org-structure {
+    font-size: 13px;                    /* Уменьшенный размер шрифта */
+    color: #718096;                     /* Серый текст */
+    line-height: 1.4;                   /* Межстрочный интервал */
+}
+
+/* Имя клиента */
+.client-name {
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 500;                   /* Средняя жирность */
+    font-size: 14px;                    /* Размер шрифта */
+}
+
+/* Описание заявки */
+.ticket-description {
+    font-size: 13px;                    /* Уменьшенный размер шрифта */
+    color: #718096;                     /* Серый текст */
+    line-height: 1.4;                   /* Межстрочный интервал */
+    display: block;                     /* Блочное отображение */
+    white-space: nowrap;                /* Запрет переноса строк */
+    overflow: hidden;                   /* Скрытие переполнения */
+    text-overflow: ellipsis;            /* Многоточие при обрезке */
+    max-width: 200px;                   /* Максимальная ширина */
+}
+
+/* Время создания */
+.creation-time {
+    font-size: 13px;                    /* Уменьшенный размер шрифта */
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 500;                   /* Средняя жирность */
+}
+
+/* Имя исполнителя */
+.executor-name {
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 500;                   /* Средняя жирность */
+    font-size: 14px;                    /* Размер шрифта */
+}
+
+.cell-content i.fa-sitemap { 
+    color: #9b59b6; /* Фиолетовый - для организационной структуры */
+}
+
+.cell-content i.fa-user { 
+    color: #e74c3c; /* Красный - для клиента */
+}
+
+.cell-content i.fa-file-alt { 
+    color: #f39c12; /* Оранжевый - для описания */
+}
+
+.cell-content i.fa-circle { 
+    color: inherit; /* Наследует цвет от родителя */
+}
+
+.cell-content i.fa-calendar-alt { 
+    color: #2c5e2c; /* Зеленый - для времени создания */
+}
+
+.cell-content i.fa-clock { 
+    color: #34495e; /* Темно-синий - для оставшегося времени */
+}
+
+.cell-content i.fa-user-tie { 
+    color: #1abc9c; /* Бирюзовый - для исполнителя */
+}
+
+.cell-content i.fa-clipboard { 
+    color: white; /* Белый - для меню */
+}
+
+.cell-content i.fa-clipboard-check { 
+    color: white; /* Белый - для меню */
+}
+
+.cell-content i.fa-signature { 
+    color: white; /* Белый - для меню */
+}
+
+.cell-content i.fa-chart-bar { 
+    color: white; /* Белый - для меню */
+}
+
+.cell-content i.fa-history { 
+    color: #6c757d; /* Серый - для истории */
+}
+
+.cell-content i.fa-history:hover { 
+    color: #35393d; /* Темно-серый при наведении */
+}
+
+.cell-content i.fa-exclamation-triangle { 
+    color: #dc3545; /* Красный - для срочных заявок */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ИКОНКИ ИСТОРИИ ЗАЯВОК
+   ======================================== */
+
+/* Контейнер ячейки с номером заявки */
+.cell-content {
+  position: relative; /* Для позиционирования иконок */
+}
+
+/* Иконка истории - особые стили для обработки кликов */
+.history-icon {
+    cursor: pointer !important;
+    font-size: 14px !important;
+    border-radius: 3px !important;
+    transition: all 0.3s ease !important;
+    order: 1 !important;
+    z-index: 10 !important; /* Поверх других элементов */
+    position: relative !important; /* Для z-index */
+}
+
+/* Специальные стили для предотвращения всплытия события */
+.history-icon.clickable {
+    pointer-events: auto !important; /* Разрешаем события мыши */
+}
+
+/* Ячейки таблицы при наведении (кроме первой) */
+table#sort_table tbody tr:hover td:not(:first-child) {
+    background-color: #facdcd !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease !important;
+}
+
+/* Особые стили для первой ячейки - чтобы иконка истории работала */
+table#sort_table tbody tr td:first-child {
+    position: relative !important;
+}
+
+/* Иконка истории при наведении */
+.history-icon:hover {
+    color: #35393d !important;
+    background-color: rgba(0, 0, 0, 0.1) !important; /* Легкий фон при наведении */
+    transform: scale(1.1) !important; /* Легкое увеличение */
+}
+
+/* Индикатор срочной заявки */
+.urgent-indicator {
+    margin-left: 8px !important;
+    font-size: 16px !important;
+    animation: pulse 2s infinite !important;
+    order: 2 !important;
+    z-index: 5 !important; /* Ниже иконки истории */
+}
+
+/* Номер заявки */
+.ticket-number {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    order: 0 !important;
+    z-index: 1 !important; /* Под иконками */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ОБОРУДОВАНИЯ
+   ======================================== */
+
+/* Название оборудования */
+.equipment-name {
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 600;                   /* Полужирный шрифт */
+    font-size: 14px;                    /* Размер шрифта */
+}
+
+/* Стили ТОЛЬКО для таблицы оборудования */
+.specific-equipment-table td {
+  padding: 6px 10px;
+  font-size: 15px;
+}
+
+.specific-equipment-table .cell-content {
+  font-size: 15px;
+}
+
+.specific-equipment-table .equipment-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.specific-equipment-table .cell-content i {
+  font-size: 15px;
+}
+
+/* Цвета иконок для оборудования */
+.cell-content i.fa-desktop { 
+    color: #3498db; /* Синий - для наименования и компьютеров */
+}
+
+.cell-content i.fa-tv { 
+    color: #9b59b6; /* Фиолетовый - для мониторов */
+}
+
+.cell-content i.fa-laptop { 
+    color: #e74c3c; /* Красный - для ноутбуков */
+}
+
+.cell-content i.fa-print { 
+    color: #2c5e2c; /* Зеленый - для принтеров и МФУ */
+}
+
+.cell-content i.fa-tablet-alt { 
+    color: #1abc9c; /* Бирюзовый - для планшетов */
+}
+
+.cell-content i.fa-cube { 
+    color: #95a5a6; /* Серый - для прочего оборудования */
+}
+
+.cell-content i.fa-copy { 
+    color: #8e44ad; /* Темно-фиолетовый - для копировальных аппаратов */
+}
+
+.cell-content i.fa-bolt { 
+    color: #f39c12; /* Оранжевый - для источников питания */
+}
+
+.cell-content i.fa-cogs { 
+    color: #7f8c8d; /* Темно-серый - для инженерных машин */
+}
+
+.cell-content i.fa-flask { 
+    color: #16a085; /* Темно-бирюзовый - для метрологических лабораторий */
+}
+
+.cell-content i.fa-video { 
+    color: #c0392b; /* Темно-красный - для проекторов */
+}
+
+.cell-content i.fa-tachometer-alt { 
+    color: #27ae60; /* Зеленый - для рабочих станций */
+}
+
+.cell-content i.fa-server { 
+    color: #2c3e50; /* Темно-синий - для серверов */
+}
+
+.cell-content i.fa-qrcode { 
+    color: #d35400; /* Темно-оранжевый - для сканеров */
+}
+
+.cell-content i.fa-network-wired { 
+    color: #2980b9; /* Синий - для тонких клиентов */
+}
+
+.cell-content i.fa-hdd { 
+    color: #34495e; /* Серо-синий - для устройств хранения данных */
+}
+
+.cell-content i.fa-fax { 
+    color: #7d3c98; /* Пурпурный - для факсов */
+}
+
+.cell-content i.fa-calendar-alt { 
+    color: #1abc9c; /* Бирюзовый - для времени создания */
+}
+
+.cell-content i.fa-shopping-cart { 
+    color: #95a5a6; /* Серый - для даты покупки */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ПОЛЬЗОВАТЕЛЕЙ
+   ======================================== */
+
+/* Имя сотрудника */
+.employee-name {
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 600;                   /* Полужирный шрифт */
+    font-size: 14px;                    /* Размер шрифта */
+}
+
+/* Структура подразделения */
+.department-structure {
+    display: flex;                      /* Flexbox для расположения */
+    flex-direction: column;             /* Вертикальное направление */
+    gap: 2px;                           /* Расстояние между элементами */
+}
+
+/* Информация об организации */
+.organization-info {
+    font-size: 12px;                    /* Уменьшенный размер шрифта */
+    color: #7f8c8d;                     /* Серый текст */
+    font-style: italic;                 /* Курсивный шрифт */
+}
+
+/* Путь подразделения */
+.department-path {
+    font-size: 13px;                    /* Уменьшенный размер шрифта */
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 500;                   /* Средняя жирность */
+}
+
+/* Текст email */
+.email-text {
+    font-size: 13px;                    /* Уменьшенный размер шрифта */
+    color: #3498db;                     /* Синий текст */
+}
+
+.cell-content i.fa-briefcase { 
+    color: #e74c3c; /* Красный - для должности */
+}
+
+.cell-content i.fa-envelope { 
+    color: #f39c12; /* Оранжевый - для email */
+}
+
+.cell-content i.fa-mobile-alt { 
+    color: #2c5e2c; /* Зеленый - для мобильного телефона */
+}
+
+.cell-content i.fa-phone { 
+    color: #34495e; /* Темно-синий - для рабочего телефона */
+}
+
+.cell-content i.fa-user-plus { 
+    color: white; /* Белый - для кнопки добавления */
+}
+
+.cell-content i.fa-user-circle { 
+    color: #2c3e50; /* Темно-синий - для пользователя */
+}
+
+.cell-content i.fa-user-alt { 
+    color: #34495e; /* Темно-серо-синий - для логина */
+}
+
+/* Стили для ролей пользователей */
+.role-badge {
+  display: inline-flex;               /* Flexbox в строке */
+  align-items: center;                /* Вертикальное выравнивание */
+  gap: 6px;                           /* Расстояние между элементами */
+  padding: 6px 12px;                  /* Внутренние отступы */
+  border-radius: 20px;                /* Скругленные углы */
+  font-size: 0.85em;                  /* Уменьшенный размер шрифта */
+  font-weight: 500;                   /* Средняя жирность */
+  white-space: nowrap;                /* Запрет переноса строк */
+  transition: all 0.3s ease;          /* Плавные переходы */
+}
+
+/* Группа 1: Админ - красный */
+.role-admin {
+  background-color: #dc3545;          /* Красный фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-admin i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+/* Группа 2: Исполнитель, Специалист, Диспетчер - синие оттенки */
+.role-executor {
+  background-color: #004085;          /* Темно-синий фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-executor i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+.role-specialist {
+  background-color: #004085;          /* Темно-синий фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-specialist i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+.role-dispatcher {
+  background-color: #004085;          /* Темно-синий фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-dispatcher i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+/* Группа 3: Служба заказчика, Кладовщик - серые оттенки */
+.role-customer-service {
+  background-color: #495057;          /* Серый фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-customer-service i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+.role-storekeeper {
+  background-color: #495057;          /* Серый фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-storekeeper i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+/* Группа 4: Пользователь, Новый - зеленые оттенки */
+.role-user {
+  background-color: #1f8036;          /* Зеленый фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-user i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+.role-new {
+  background-color: #1f8036;          /* Зеленый фон */
+  color: #ffffff;                     /* Белый текст */
+}
+
+.role-new i {
+  color: #ffffff !important;          /* Белые иконки */
+}
+
+.role-unknown {
+  background-color: #ffc107;          /* Желтый фон */
+  color: #212529;                     /* Темный текст */
+}
+
+.role-unknown i {
+  color: #212529 !important;          /* Темные иконки */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ СЕРВИСОВ
+   ======================================== */
+
+/* Номер сервиса */
+.service-number {
+  font-weight: 600;                   /* Полужирный шрифт */
+  color: #1f2530;                     /* Темно-синий текст */
+}
+
+/* Название сервиса */
+.service-name {
+  color: #1f2530;                     /* Темно-синий текст */
+  font-weight: 600;                   /* Полужирный шрифт */
+}
+
+/* Описание сервиса */
+.service-description {
+  font-size: 0.85em;                  /* Уменьшенный размер шрифта */
+  color: #718096;                     /* Серый текст */
+  margin-top: 4px;                    /* Отступ сверху */
+}
+
+/* Цвета иконок для сервисов */
+.cell-content i.fa-building { 
+    color: #3498db; /* Синий - для сопровождающего отдела */
+}
+
+.cell-content i.fa-user-tie { 
+    color: #e74c3c; /* Красный - для менеджера */
+}
+
+.cell-content i.fa-calendar-check { 
+    color: #27ae60; /* Зеленый - для абонентской платы */
+}
+
+.cell-content i.fa-hand-holding-usd { 
+    color: #f39c12; /* Оранжевый - для оплаты по факту */
+}
+
+.cell-content i.fa-landmark { 
+    color: #9b59b6; /* Фиолетовый - для организаций */
+}
+
+.cell-content i.fa-file-contract { 
+    color: #34495e; /* Темно-синий - для договоров */
+}
+
+.cell-content i.fa-hashtag { 
+    color: #2c5e2c; /* Зеленый - для номера сервиса */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ДОГОВОРОВ
+   ======================================== */
+
+/* Номер договора */
+.contract-number {
+  font-weight: 600;                   /* Полужирный шрифт */
+  color: #1f2530;                     /* Темно-синий текст */
+}
+
+/* Название организации */
+.organization-name {
+  color: #1f2530;                     /* Темно-синий текст */
+  font-weight: 600;                   /* Полужирный шрифт */
+}
+
+/* ОКОПФ организации */
+.organization-okopf {
+  font-size: 0.85em;                  /* Уменьшенный размер шрифта */
+  color: #718096;                     /* Серый текст */
+  margin-top: 4px;                    /* Отступ сверху */
+  font-style: italic;                 /* Курсивный шрифт */
+}
+
+/* Цвета иконок для договоров */
+.cell-content i.fa-landmark { 
+    color: #9b59b6; /* Фиолетовый - для организации */
+}
+
+.cell-content i.fa-id-card { 
+    color: #3498db; /* Синий - для ИНН */
+}
+
+.cell-content i.fa-calendar-check { 
+    color: #27ae60; /* Зеленый - для даты начала */
+}
+
+.cell-content i.fa-calendar-times { 
+    color: #e74c3c; /* Красный - для даты окончания */
+}
+
+.cell-content i.fa-ruble-sign { 
+    color: #000000; /* Черный - для суммы договора */
+}
+
+.cell-content i.fa-landmark { 
+    color: #9b59b6; /* Фиолетовый - для названия организаций */
+}
+
+.cell-content i.fa-map-marker-alt { 
+    color: #e74c3c; /* Красный - для адресов */
+}
+
+.cell-content i.fa-id-card { 
+    color: #3498db; /* Синий - для ИНН */
+}
+
+.cell-content i.fa-hashtag { 
+    color: #2c5e2c; /* Зеленый - для КПП */
+}
+
+.cell-content i.fa-credit-card { 
+    color: #f39c12; /* Оранжевый - для расчетных счетов */
+}
+
+.cell-content i.fa-file-alt { 
+    color: #34495e; /* Темно-синий - для ОГРН */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ОРГАНИЗАЦИЙ
+   ======================================== */
+
+/* Цвета иконок для организаций */
+.cell-content i.fa-landmark { 
+    color: #9b59b6; /* Фиолетовый - для названия организации */
+}
+
+.cell-content i.fa-map-marker-alt { 
+    color: #e74c3c; /* Красный - для адреса */
+}
+
+.cell-content i.fa-id-card { 
+    color: #3498db; /* Синий - для ИНН */
+}
+
+.cell-content i.fa-hashtag { 
+    color: #2c5e2c; /* Зеленый - для КПП */
+}
+
+.cell-content i.fa-credit-card { 
+    color: #f39c12; /* Оранжевый - для расчетного счета */
+}
+
+.cell-content i.fa-file-alt { 
+    color: #34495e; /* Темно-синий - для ОГРН */
+}
+
+.cell-content i.fa-building { 
+    color: #95a5a6; /* Серый - для заголовка меню */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ ПОДРАЗДЕЛЕНИЙ
+   ======================================== */
+
+/* Название подразделения */
+.department-name {
+    color: #2c3e50;                     /* Темно-синий текст */
+    font-weight: 600;                   /* Полужирный шрифт */
+    font-size: 14px;                    /* Размер шрифта */
+}
+
+/* Описание подразделения */
+.department-description {
+    font-size: 13px;                    /* Уменьшенный размер шрифта */
+    color: #718096;                     /* Серый текст */
+    line-height: 1.4;                   /* Межстрочный интервал */
+    display: block;                     /* Блочное отображение */
+    white-space: nowrap;                /* Запрет переноса строк */
+    overflow: hidden;                   /* Скрытие переполнения */
+    text-overflow: ellipsis;            /* Многоточие при обрезке */
+    max-width: 200px;                   /* Максимальная ширина */
+}
+
+.cell-content i.fa-level-up-alt { 
+    color: #9b59b6; /* Фиолетовый - для родительских подразделений */
+}
+
+.cell-content i.fa-user-tie { 
+    color: #e74c3c; /* Красный - для руководителей */
+}
+
+.cell-content i.fa-file-alt { 
+    color: #f39c12; /* Оранжевый - для описания */
+}
+
+.cell-content i.fa-landmark { 
+    color: #2c5e2c; /* Зеленый - для организаций */
+}
+
+/* ========================================
+   УЛУЧШЕННЫЕ СТИЛИ ТАБЛИЦ
+   ======================================== */
+
+/* Контейнер таблицы */
+.table-container {
+  border-radius: 10px;                /* Скругленные углы */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* Тень */
+  overflow: hidden;                   /* Скрытие переполнения */
+  margin-top: 10px;                   /* Отступ сверху */
+}
+
+/* Заголовок таблицы */
+.table-header {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%); /* Градиентный фон */
+    color: white;                     /* Белый текст */
+  padding: 8px 15px;                  /* Внутренние отступы */
+  display: flex;                      /* Flexbox для расположения */
+  justify-content: space-between;     /* Распределение пространства */
+  align-items: center;                /* Вертикальное выравнивание */
+}
+
+/* Заголовок таблицы h3 */
+.table-header h3 {
+  margin: 0;                          /* Убираем отступы */
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  gap: 10px;                          /* Расстояние между элементами */
+  font-size: 1.2em;                   /* Размер шрифта */
+}
+
+/* Действия таблицы */
+.table-actions {
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+}
+
+/* Счетчик сервисов */
+.services-count {
+    background: rgba(255,255,255,0.2); /* Полупрозрачный белый фон */
+  padding: 5px 12px;                  /* Внутренние отступы */
+  border-radius: 20px;                /* Скругленные углы */
+  font-size: 0.9em;                   /* Уменьшенный размер шрифта */
+}
+
+/* Действия ячеек */
+.cell-actions {
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    justify-content: center;            /* Горизонтальное выравнивание */
+    gap: 10px;                          /* Расстояние между элементами */
+}
+
+/* Списки организаций и договоров */
+.organizations-cell,
+.contracts-cell {
+  max-width: 200px;                   /* Максимальная ширина */
+}
+
+.organizations-list,
+.contracts-list {
+  display: block;                     /* Блочное отображение */
+  white-space: nowrap;                /* Запрет переноса строк */
+  overflow: hidden;                   /* Скрытие переполнения */
+  text-overflow: ellipsis;            /* Многоточие при обрезке */
+}
+
+/* Состояние пустой таблицы */
+.empty-state {
+    text-align: center;                 /* Выравнивание по центру */
+    padding: 40px 20px;                 /* Внутренние отступы */
+    color: #718096;                     /* Серый текст */
+}
+
+.empty-state i {
+    font-size: 3em;                     /* Увеличенный размер иконки */
+    margin-bottom: 15px;                /* Отступ снизу */
+    opacity: 0.5;                       /* Полупрозрачность */
+}
+
+.empty-state h4 {
+    margin: 0 0 10px 0;                /* Отступ снизу */
+    color: #4a5568;                     /* Темно-серый текст */
+}
+
+.empty-state p {
+    margin: 0;                          /* Убираем отступы */
+    font-size: 0.95em;                  /* Уменьшенный размер шрифта */
+}
+
+/* Заголовок фильтров */
+.filter-header {
+    background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%); /* Градиентный фон */
+    color: white;                     /* Белый текст */
+  padding: 8px 15px;                  /* Внутренние отступы */
+  border-radius: 10px 10px 0 0;       /* Скругленные углы сверху */
+  margin: -3px -3px 5px -3px;         /* Отрицательные отступы */
+}
+
+.filter-header h3 {
+  margin: 0;                          /* Убираем отступы */
+  display: flex;                      /* Flexbox для расположения */
+  align-items: center;                /* Вертикальное выравнивание */
+  gap: 10px;                          /* Расстояние между элементами */
+  font-size: 1.2em;                   /* Размер шрифта */
+}
+
+/* ========================================
+   ФИЛЬТРАЦИЯ ПО БУКВАМ И ПАГИНАЦИЯ
+   ======================================== */
+
+/* Контейнер фильтрации по буквам */
+.letter-filter-container {
+    margin: 15px 0;                    /* Вертикальные отступы */
+    padding: 15px;                     /* Внутренние отступы */
+    background: #f8f9fa;               /* Светло-серый фон */
+    border-radius: 8px;                /* Скругленные углы */
+    border: 1px solid #e9ecef;         /* Серая граница */
+}
+
+/* Фильтр по буквам */
+.letter-filter {
+    display: flex;                      /* Flexbox для расположения */
+    flex-wrap: wrap;                    /* Перенос на новую строку */
+    gap: 5px;                           /* Расстояние между элементами */
+    justify-content: center;            /* Выравнивание по центру */
+    align-items: center;                /* Вертикальное выравнивание */
+}
+
+/* Кнопка буквы */
+.letter-btn {
+    padding: 8px 12px;                  /* Внутренние отступы */
+    border: 1px solid #ddd;             /* Серая граница */
+    background: white;                  /* Белый фон */
+    border-radius: 4px;                 /* Скругленные углы */
+    cursor: pointer;                    /* Курсор-указатель */
+    font-weight: bold;                  /* Жирный шрифт */
+    transition: all 0.3s ease;          /* Плавные переходы */
+    min-width: 40px;                    /* Минимальная ширина */
+    text-align: center;                 /* Выравнивание по центру */
+}
+
+/* Кнопка буквы при наведении */
+.letter-btn:hover {
+    background: #e9ecef;                /* Светло-серый фон */
+    border-color: #007bff;              /* Синяя граница */
+}
+
+/* Активная кнопка буквы */
+.letter-btn.active {
+    background: #007bff;                /* Синий фон */
+    color: white;                       /* Белый текст */
+    border-color: #007bff;              /* Синяя граница */
+}
+
+/* Контейнер пагинации */
+.pagination-container {
+    display: flex;                      /* Flexbox для расположения */
+    justify-content: space-between;     /* Распределение пространства */
+    align-items: center;                /* Вертикальное выравнивание */
+    margin-top: 20px;                   /* Отступ сверху */
+    padding: 15px;                      /* Внутренние отступы */
+    background: #f8f9fa;               /* Светло-серый фон */
+    border-radius: 8px;                /* Скругленные углы */
+    border: 1px solid #e9ecef;         /* Серая граница */
+}
+
+/* Информация пагинации */
+.pagination-info {
+    font-size: 14px;                    /* Размер шрифта */
+    color: #6c757d;                     /* Серый текст */
+    font-weight: 500;                   /* Средняя жирность */
+}
+
+/* Управление пагинацией */
+.pagination-controls {
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 10px;                          /* Расстояние между элементами */
+}
+
+/* Кнопка пагинации */
+.pagination-btn {
+    padding: 8px 16px;                  /* Внутренние отступы */
+    border: 1px solid #ddd;             /* Серая граница */
+    background: white;                  /* Белый фон */
+    border-radius: 4px;                 /* Скругленные углы */
+    cursor: pointer;                    /* Курсор-указатель */
+    transition: all 0.3s ease;          /* Плавные переходы */
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 5px;                           /* Расстояние между элементами */
+    font-size: 14px;                    /* Размер шрифта */
+}
+
+/* Кнопка пагинации при наведении */
+.pagination-btn:hover:not(:disabled) {
+    background: #e9ecef;                /* Светло-серый фон */
+    border-color: #007bff;              /* Синяя граница */
+}
+
+/* Отключенная кнопка пагинации */
+.pagination-btn:disabled {
+    background: #f8f9fa;               /* Светло-серый фон */
+    color: #6c757d;                     /* Серый текст */
+    cursor: not-allowed;                /* Курсор "недоступно" */
+    opacity: 0.6;                       /* Полупрозрачность */
+}
+
+/* Номера страниц */
+.page-numbers {
+    display: flex;                      /* Flexbox для расположения */
+    gap: 5px;                           /* Расстояние между элементами */
+    align-items: center;                /* Вертикальное выравнивание */
+}
+
+/* Номер страницы */
+.page-number {
+    padding: 8px 12px;                  /* Внутренние отступы */
+    border: 1px solid #ddd;             /* Серая граница */
+    background: white;                  /* Белый фон */
+    border-radius: 4px;                 /* Скругленные углы */
+    cursor: pointer;                    /* Курсор-указатель */
+    transition: all 0.3s ease;          /* Плавные переходы */
+    min-width: 40px;                    /* Минимальная ширина */
+    text-align: center;                 /* Выравнивание по центру */
+    font-size: 14px;                    /* Размер шрифта */
+}
+
+/* Номер страницы при наведении */
+.page-number:hover {
+    background: #e9ecef;                /* Светло-серый фон */
+    border-color: #007bff;              /* Синяя граница */
+}
+
+/* Активный номер страницы */
+.page-number.active {
+    background: #007bff;                /* Синий фон */
+    color: white;                       /* Белый текст */
+    border-color: #007bff;              /* Синяя граница */
+}
+
+/* Многоточие пагинации */
+.page-ellipsis {
+    padding: 8px 5px;                   /* Внутренние отступы */
+    color: #6c757d;                     /* Серый текст */
+    font-weight: bold;                  /* Жирный шрифт */
+}
+
+/* Селектор количества записей */
+.records-per-page-selector {
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 10px;                          /* Расстояние между элементами */
+    margin-left: auto;                  /* Автоматический отступ слева */
+}
+
+.records-per-page-selector label {
+    font-size: 14px;                    /* Размер шрифта */
+    color: #6c757d;                     /* Серый текст */
+    font-weight: 500;                   /* Средняя жирность */
+    white-space: nowrap;                /* Запрет переноса строк */
+}
+
+.records-per-page-selector select {
+    padding: 6px 12px;                  /* Внутренние отступы */
+    border: 1px solid #ddd;             /* Серая граница */
+    border-radius: 4px;                 /* Скругленные углы */
+    background: white;                  /* Белый фон */
+    font-size: 14px;                    /* Размер шрифта */
+    cursor: pointer;                    /* Курсор-указатель */
+    transition: all 0.3s ease;          /* Плавные переходы */
+}
+
+.records-per-page-selector select:hover {
+    border-color: #007bff;              /* Синяя граница */
+}
+
+.records-per-page-selector select:focus {
+    outline: none;                      /* Без контура */
+    border-color: #007bff;              /* Синяя граница */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25); /* Синяя тень */
+}
+
+/* Заголовок таблицы с селектором */
+.table-title-section {
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 20px;                          /* Расстояние между элементами */
+}
+
+.records-per-page-section {
+    display: flex;                      /* Flexbox для расположения */
+    align-items: center;                /* Вертикальное выравнивание */
+    gap: 10px;                          /* Расстояние между элементами */
+    background: #f8f9fa;               /* Светло-серый фон */
+    padding: 8px 16px;                  /* Внутренние отступы */
+    border-radius: 6px;                 /* Скругленные углы */
+    border: 1px solid #e9ecef;         /* Серая граница */
+}
+
+.records-label {
+    font-size: 14px;                    /* Размер шрифта */
+    color: #6c757d;                     /* Серый текст */
+    font-weight: 500;                   /* Средняя жирность */
+    white-space: nowrap;                /* Запрет переноса строк */
+}
+
+.records-selector select {
+    padding: 6px 12px;                  /* Внутренние отступы */
+    border: 1px solid #ddd;             /* Серая граница */
+    border-radius: 4px;                 /* Скругленные углы */
+    background: white;                  /* Белый фон */
+    font-size: 14px;                    /* Размер шрифта */
+    cursor: pointer;                    /* Курсор-указатель */
+    transition: all 0.3s ease;          /* Плавные переходы */
+    min-width: 70px;                    /* Минимальная ширина */
+}
+
+.records-selector select:hover {
+    border-color: #007bff;              /* Синяя граница */
+}
+
+.records-selector select:focus {
+    outline: none;                      /* Без контура */
+    border-color: #007bff;              /* Синяя граница */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25); /* Синяя тень */
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ КАСТОМНЫХ SELECT (ФИЛЬТРЫ)
+   ======================================== */
+
+/* Обертка кастомного селекта */
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.custom-select {
+    position: relative;
+    width: 100%;
+}
+
+/* Триггер кастомного селекта */
+.custom-select__trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    color: #606266;
+    min-height: 36px;
+}
+
+.custom-select__trigger:hover {
+    border-color: #c0c4cc;
+}
+
+.custom-select.open .custom-select__trigger {
+    border-color: #409eff;
+    box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+}
+
+/* Стрелка кастомного селекта */
+.custom-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #c0c4cc;
+    transition: transform 0.3s ease;
+}
+
+.custom-select.open .custom-arrow {
+    transform: rotate(180deg);
+    border-top-color: #409eff;
+}
+
+/* Опции кастомного селекта */
+.custom-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e4e7ed;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    margin-top: 4px;
+}
+
+.custom-select.open .custom-options {
+    display: block;
+}
+
+/* Отдельная опция */
+.custom-option {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #606266;
+}
+
+.custom-option:last-child {
+    border-bottom: none;
+}
+
+.custom-option:hover {
+    background-color: #f5f7fa;
+}
+
+.custom-option.selected {
+    background-color: #ecf5ff;
+    color: #409eff;
+}
+
+.custom-option i {
+    margin-right: 8px;
+    width: 16px;
+    text-align: center;
+}
+
+/* Скрытый нативный селект */
+.hidden-select {
+    display: none;
+}
+
+/* Стили для иконок в кастомных селектах */
+.custom-option i.fa-list { color: #909399; }
+.custom-option i.fa-clock { color: #e6a23c; }
+.custom-option i.fa-play-circle { color: #67c23a; }
+.custom-option i.fa-pause-circle { color: #2172a5; }
+.custom-option i.fa-check-circle { color: #dc3545; }
+.custom-option i.fa-credit-card { color: #409eff; }
+.custom-option i.fa-calendar-check { color: #4d9c25; }
+.custom-option i.fa-hand-holding-usd { color: #e6a23c; }
+.custom-option i.fa-star { color: #6f42c1; }
+.custom-option i.fa-user-check { color: #1c61a7; }
+.custom-option i.fa-check { color: #67c23a; }
+.custom-option i.fa-clipboard-check { color: #20c997; }
+.custom-option i.fa-share-alt { color: #909399; }
+.custom-option i.fa-times-circle { color: #f56c6c; }
+.custom-option i.fa-exclamation-triangle { color: #f56c6c; }
+.custom-option i.fa-hourglass-end { color: #e6a23c; }
+.custom-option i.fa-eye { color: #409eff; }
+.custom-option i.fa-globe { color: #409eff; }
+.custom-option i.fa-users { color: #67c23a; }
+.custom-option i.fa-user { color: #909399; }
+
+/* ========================================
+   СОВРЕМЕННЫЙ ДИЗАЙН ПРОФИЛЯ
+   ======================================== */
+
+.modern-profile {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    height: calc(100vh - 75px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок страницы */
+.page-header-modern {
+    margin-bottom: 25px;
+    flex-shrink: 0;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-title i {
+    color: #667eea;
+}
+
+/* Заголовок профиля */
+.profile-header-modern {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    color: white;
+    flex-shrink: 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.user-avatar-modern {
+    position: relative;
+}
+
+.avatar-container {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.avatar-container i {
+    font-size: 40px;
+    color: white;
+}
+
+.user-info-main {
+    flex: 1;
+}
+
+.user-name-modern {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: white;
+}
+
+.user-role-modern {
+    display: inline-block;
+}
+
+.role-badge-profile {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Основной контент */
+.profile-content-modern {
+    margin-bottom: 30px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    height: 100%;
+}
+
+/* Современные карточки */
+.modern-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    height: fit-content;
+}
+
+.modern-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.modern-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card-header-modern {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 25px 20px;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.card-icon-modern {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon-modern i {
+    color: white;
+    font-size: 20px;
+}
+
+.card-header-modern h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* Строки информации */
+.info-row-modern {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.info-row-modern:last-child {
+    margin-bottom: 0;
+}
+
+.info-item-modern {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item-modern.full-width {
+    flex: 100%;
+}
+
+.info-label-modern {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6c757d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.info-label-modern i {
+    color: #667eea;
+    width: 16px;
+}
+
+.info-value-modern {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin-left: 26px;
+}
+
+.info-subtext-modern {
+    color: #6c757d;
+    font-size: 13px;
+    font-style: italic;
+    margin-left: 26px;
+}
+
+/* Заголовок раздела действий */
+.actions-section-header {
+    margin-bottom: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.actions-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.actions-title i {
+    color: #667eea;
+}
+
+/* Кнопки действий внизу */
+.profile-actions-bottom {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.actions-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.action-btn-bottom {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px;
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.action-btn-bottom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: #667eea;
+}
+
+.btn-icon-bottom {
+    width: 50px;
+    height: 50px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.btn-icon-bottom i {
+    font-size: 20px;
+    color: #667eea;
+    transition: all 0.3s ease;
+}
+
+.btn-text-bottom {
+    flex: 1;
+}
+
+.btn-title-bottom {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.btn-description-bottom {
+    display: block;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+/* Цвета кнопок */
+.action-btn-bottom.primary:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-color: #667eea;
+}
+
+.action-btn-bottom.primary:hover .btn-icon-bottom {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.action-btn-bottom.primary:hover .btn-icon-bottom i {
+    color: white;
+}
+
+.action-btn-bottom.primary:hover .btn-title-bottom {
+    color: white;
+}
+
+.action-btn-bottom.primary:hover .btn-description-bottom {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.action-btn-bottom.secondary:hover {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    border-color: #f5576c;
+}
+
+.action-btn-bottom.secondary:hover .btn-icon-bottom {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.action-btn-bottom.secondary:hover .btn-icon-bottom i {
+    color: white;
+}
+
+.action-btn-bottom.secondary:hover .btn-title-bottom {
+    color: white;
+}
+
+.action-btn-bottom.secondary:hover .btn-description-bottom {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.action-btn-bottom.tertiary:hover {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    border-color: #4facfe;
+}
+
+.action-btn-bottom.tertiary:hover .btn-icon-bottom {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.action-btn-bottom.tertiary:hover .btn-icon-bottom i {
+    color: white;
+}
+
+.action-btn-bottom.tertiary:hover .btn-title-bottom {
+    color: white;
+}
+
+.action-btn-bottom.tertiary:hover .btn-description-bottom {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Путь организационной структуры */
+.org-structure-path {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin-left: 10px;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+/* Адаптивность профиля */
+@media (max-width: 768px) {
+    .modern-profile {
+        padding: 15px;
+        height: auto;
+        min-height: calc(100vh - 75px);
+    }
+    
+    .profile-header-modern {
+        padding: 30px 20px;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .info-row-modern {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .actions-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-name-modern {
+        font-size: 24px;
+    }
+    
+    .avatar-container {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .avatar-container i {
+        font-size: 32px;
+    }
+    
+    .card-header-modern {
+        padding: 20px;
+    }
+    
+    .card-body {
+        padding: 20px;
+    }
+    
+    .action-btn-bottom {
+        padding: 20px;
+    }
+    
+    .btn-icon-bottom {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .page-title {
+        font-size: 24px;
+    }
+    
+    .actions-title {
+        font-size: 20px;
+    }
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА СМЕНЫ ПАРОЛЯ
+   ======================================== */
+
+/* Модальное окно */
+.modern-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+}
+
+.modern-modal.active {
+    display: block;
+}
+
+.modal-overlay-modern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-container-modern {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.modal-header-modern {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.modal-title-modern {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #2c3e50;
+}
+
+.modal-title-modern i {
+    color: #667eea;
+    font-size: 20px;
+}
+
+.modal-title-modern h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal-close-modern {
+    background: none;
+    border: none;
+    color: #6c757d;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.modal-close-modern:hover {
+    background: #f8f9fa;
+    color: #dc3545;
+}
+
+.modal-body-modern {
+    padding: 30px;
+}
+
+.password-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.password-notice i {
+    font-size: 16px;
+}
+
+.password-form-modern {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group-modern {
+    margin-bottom: 0;
+}
+
+.form-label-modern {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    outline: none;
+}
+
+.password-toggle-modern {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.password-toggle-modern:hover {
+    background: #f8f9fa;
+    color: #667eea;
+}
+
+.form-actions-modern {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.btn-modern {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.btn-modern.cancel {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-modern.cancel:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.btn-modern.primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-modern.primary:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Адаптивность модального окна */
+@media (max-width: 768px) {
+    .modal-container-modern {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .modal-body-modern {
+        padding: 25px;
+    }
+    
+    .form-actions-modern {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-header-modern {
+        padding: 20px 25px;
+    }
+    
+    .modal-body-modern {
+        padding: 20px;
+    }
+    
+    .modal-title-modern h3 {
+        font-size: 18px;
+    }
+    
+    .btn-modern {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА ИСТОРИИ (ОРИГИНАЛЬНЫЕ)
+   ======================================== */
+
+/* Модальное окно истории */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #f5f7fa;
+    margin: 20px auto;
+    border: 2px solid #000;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: var(--table-color);
+    color: white;
+    border-bottom: 2px solid #000;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-btn {
+    background: none;
+    border: 1px solid #fff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.close-btn:hover {
+    background-color: #fff;
+    color: var(--table-color);
+}
+
+.modal-body {
+    padding: 20px;
+    max-height: calc(85vh - 60px);
+    overflow-y: auto;
+}
+
+/* Стили для истории */
+.history-item {
+    background: linear-gradient(135deg, rgb(211, 210, 210) 48%, rgb(223, 223, 223), rgb(236, 236, 236));
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.history-time {
+    font-weight: 600;
+    color: #c42424;
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.history-time:before {
+    content: "🕒";
+    font-size: 12px;
+}
+
+.history-event {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.history-event:before {
+    content: "📋";
+    font-size: 14px;
+}
+
+.history-description {
+    color: #2c3e50;
+    line-height: 1.5;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 6px;
+    border-left: 4px solid #3498db;
+    margin-top: 8px;
+}
+
+/* Специфичные стили для типов событий */
+.history-item[data-event-type="Создание"] .history-event:before {
+    content: "✅";
+}
+
+.history-item[data-event-type="Изменение статуса"] .history-event:before {
+    content: "🔄";
+}
+
+.history-item[data-event-type="Перенаправление"] .history-event:before {
+    content: "↪️";
+}
+
+.history-item[data-event-type="Комментарий"] .history-event:before {
+    content: "💬";
+}
+
+/* Состояния загрузки и ошибок */
+.no-history {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-style: italic;
+    background: #fff;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+}
+
+.error {
+    background-color: #fee;
+    border: 1px solid #fcc;
+    color: #c66;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        margin: 10px auto;
+    }
+    
+    .modal-header {
+        padding: 8px 12px;
+    }
+    
+    .modal-header h2 {
+        font-size: 16px;
+    }
+    
+    .modal-body {
+        padding: 15px;
+    }
+    
+    .history-item {
+        padding: 12px;
+    }
+    
+    .history-event {
+        font-size: 14px;
+    }
+    
+    .history-description {
+        padding: 8px;
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   АДАПТИВНОСТЬ - МОНИТОРЫ И НОУТБУКИ
+   ======================================== */
+
+/* Маленькие мониторы и большие ноутбуки (1200px - 1439px) */
+@media (max-width: 1439px) {
+  .page-wrapper {
+    max-width: 1100px;                 /* Уменьшенная максимальная ширина */
+    padding: 18px;                     /* Уменьшенные отступы */
+  }
+  
+  .text-field__input {
+    width: 280px;                      /* Уменьшенная ширина поля поиска */
+  }
+  
+  .text-field__input:focus {
+    width: 320px;                      /* Уменьшенная ширина при фокусе */
+  }
+}
+
+/* Ноутбуки (1024px - 1199px) */
+@media (max-width: 1199px) {
+  .page-wrapper {
+    max-width: 1000px;                 /* Уменьшенная максимальная ширина */
+    padding: 16px;                     /* Уменьшенные отступы */
+  }
+  
+  .text-field__input {
+    width: 250px;                      /* Уменьшенная ширина поля поиска */
+  }
+  
+  .text-field__input:focus {
+    width: 300px;                      /* Уменьшенная ширина при фокусе */
+  }
+  
+  .table-container {
+    overflow-x: auto;                  /* Горизонтальная прокрутка таблиц */
+  }
+  
+  #sort_table {
+    min-width: 1000px;                 /* Минимальная ширина таблицы */
+  }
+}
+
+/* ========================================
+   АДАПТИВНОСТЬ - ПЛАНШЕТЫ
+   ======================================== */
+
+/* Планшеты (ландшафт) (768px - 1023px) */
+@media (max-width: 1023px) {
+  .page-wrapper {
+    max-width: 95%;                    /* Процентная ширина */
+    padding: 15px;                     /* Уменьшенные отступы */
+  }
+  
+  .main-container {
+    flex-direction: column;            /* Вертикальное расположение */
+  }
+  
+  .sidebar {
+    width: 100%;                       /* Полная ширина */
+    height: auto;                      /* Автоматическая высота */
+  }
+  
+  .sidebar.open {
+    width: 100%;                       /* Полная ширина при открытии */
+  }
+  
+  .sidebar-nav ul {
+    display: flex;                     /* Горизонтальное меню */
+    flex-wrap: wrap;                   /* Перенос на новую строку */
+  }
+  
+  .sidebar-nav li {
+    flex: 1;                           /* Равное распределение */
+    min-width: 120px;                  /* Минимальная ширина */
+  }
+  
+  .sidebar-nav li a {
+    border-right: 1px solid #000;      /* Правая граница */
+    border-bottom: none;               /* Убираем нижнюю границу */
+    justify-content: center;           /* Центрирование содержимого */
+  }
+  
+  .nav-text {
+    opacity: 1;                        /* Всегда видимый текст */
+    margin-left: 8px;                  /* Уменьшенный отступ */
+  }
+  
+  .text-field__input {
+    width: 200px;                      /* Уменьшенная ширина поля поиска */
+  }
+  
+  .text-field__input:focus {
+    width: 250px;                      /* Уменьшенная ширина при фокусе */
+  }
+  
+  .horizontal-menu-basic {
+    width: 95%;                        /* Увеличенная ширина */
+  }
+  
+  .filter-form {
+    flex-direction: column;            /* Вертикальное расположение фильтров */
+    align-items: stretch;              /* Растягивание на всю ширину */
+  }
+  
+  .filter-form .form-group {
+    min-width: auto;                   /* Автоматическая минимальная ширина */
+  }
+}
+
+/* Планшеты (портрет) (600px - 767px) */
+@media (max-width: 767px) {
+  .page-wrapper {
+    padding: 12px;                     /* Уменьшенные отступы */
+  }
+  
+  header {
+    height: 45px;                      /* Уменьшенная высота шапки */
+    padding: 0 5px;                    /* Увеличенные отступы */
+  }
+  
+  .site-name {
+    font-size: 18px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  #logo {
+    height: 35px;                      /* Уменьшенная высота логотипа */
+  }
+  
+  .text-field__input {
+    width: 150px;                      /* Уменьшенная ширина поля поиска */
+    font-size: 14px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .text-field__input:focus {
+    width: 180px;                      /* Уменьшенная ширина при фокусе */
+  }
+  
+  .horizontal-menu-basic {
+    height: auto;                      /* Автоматическая высота */
+  }
+  
+  .horizontal-menu-basic ul {
+    flex-wrap: wrap;                   /* Перенос на новую строку */
+  }
+  
+  .horizontal-menu-basic li {
+    flex: 1 0 33%;                     /* Три колонки */
+    min-width: 100px;                  /* Минимальная ширина */
+  }
+  
+  .horizontal-menu-basic a {
+    padding: 8px 5px;                  /* Уменьшенные отступы */
+    font-size: 14px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .add-ticket-btn {
+    padding: 6px 10px;                 /* Уменьшенные отступы */
+    font-size: 14px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .table-header {
+    flex-direction: column;            /* Вертикальное расположение */
+    gap: 10px;                         /* Расстояние между элементами */
+    align-items: flex-start;           /* Выравнивание по левому краю */
+  }
+  
+  .pagination-container {
+    flex-direction: column;            /* Вертикальное расположение */
+    gap: 15px;                         /* Расстояние между элементами */
+  }
+  
+  .letter-filter {
+    gap: 3px;                          /* Уменьшенное расстояние */
+  }
+  
+  .letter-btn {
+    padding: 6px 8px;                  /* Уменьшенные отступы */
+    min-width: 35px;                   /* Уменьшенная минимальная ширина */
+    font-size: 12px;                   /* Уменьшенный размер шрифта */
+  }
+}
+
+/* ========================================
+   АДАПТИВНОСТЬ - СМАРТФОНЫ
+   ======================================== */
+
+/* Большие смартфоны (480px - 599px) */
+@media (max-width: 599px) {
+  .page-wrapper {
+    padding: 10px;                     /* Уменьшенные отступы */
+  }
+  
+  header {
+    height: 40px;                      /* Уменьшенная высота шапки */
+    flex-wrap: wrap;                   /* Перенос на новую строку */
+  }
+  
+  .header-left, .header-right {
+    flex: 1 0 100%;                    /* Полная ширина */
+    justify-content: center;           /* Центрирование */
+  }
+  
+  .header-right {
+    margin-top: 5px;                   /* Отступ сверху */
+  }
+  
+  .site-name {
+    font-size: 16px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .text-field__input {
+    width: 100%;                       /* Полная ширина */
+    max-width: 200px;                  /* Максимальная ширина */
+  }
+  
+  .text-field__input:focus {
+    width: 100%;                       /* Полная ширина при фокусе */
+    max-width: 250px;                  /* Максимальная ширина */
+  }
+  
+  .horizontal-menu-basic li {
+    flex: 1 0 50%;                     /* Две колонки */
+  }
+  
+  .sidebar-nav li {
+    flex: 1 0 50%;                     /* Две колонки */
+  }
+  
+  .filter-form .btn-search,
+  .filter-form .btn-reset {
+    width: 100%;                       /* Полная ширина кнопок */
+  }
+  
+  .status-badge {
+    font-size: 0.75em;                 /* Уменьшенный размер шрифта */
+    padding: 4px 8px;                  /* Уменьшенные отступы */
+  }
+  
+  .cell-content {
+    flex-wrap: wrap;                   /* Перенос на новую строку */
+    gap: 5px;                          /* Уменьшенное расстояние */
+  }
+}
+
+/* Средние смартфоны (375px - 479px) */
+@media (max-width: 479px) {
+  .page-wrapper {
+    padding: 8px;                      /* Уменьшенные отступы */
+  }
+  
+  .site-name {
+    font-size: 14px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .text-field__input {
+    font-size: 13px;                   /* Уменьшенный размер шрифта */
+    height: 28px;                      /* Уменьшенная высота */
+  }
+  
+  .horizontal-menu-basic li {
+    flex: 1 0 100%;                    /* Одна колонка */
+  }
+  
+  .sidebar-nav li {
+    flex: 1 0 100%;                    /* Одна колонка */
+  }
+  
+  .horizontal-menu-basic a {
+    padding: 10px 5px;                 /* Увеличенные отступы */
+    font-size: 13px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .pagination-controls {
+    flex-wrap: wrap;                   /* Перенос на новую строку */
+    justify-content: center;           /* Центрирование */
+  }
+  
+  .page-numbers {
+    order: -1;                         /* Перенос в начало */
+    width: 100%;                       /* Полная ширина */
+    justify-content: center;           /* Центрирование */
+    margin-bottom: 10px;               /* Отступ снизу */
+  }
+  
+  .page-number {
+    padding: 4px 6px;                  /* Уменьшенные отступы */
+    min-width: 30px;                   /* Уменьшенная минимальная ширина */
+    font-size: 11px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .pagination-btn {
+    padding: 4px 8px;                  /* Уменьшенные отступы */
+    font-size: 11px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .records-per-page-selector {
+    flex-direction: column;            /* Вертикальное расположение */
+    gap: 5px;                          /* Уменьшенное расстояние */
+    text-align: center;                /* Выравнивание по центру */
+  }
+}
+
+/* Маленькие смартфоны (320px - 374px) */
+@media (max-width: 374px) {
+  .page-wrapper {
+    padding: 5px;                      /* Уменьшенные отступы */
+  }
+  
+  header {
+    height: 35px;                      /* Уменьшенная высота шапки */
+  }
+  
+  .site-name {
+    font-size: 12px;                   /* Уменьшенный размер шрифта */
+    text-underline-offset: 3px;        /* Уменьшенный отступ подчеркивания */
+  }
+  
+  #logo {
+    height: 25px;                      /* Уменьшенная высота логотипа */
+  }
+  
+  .text-field__input {
+    font-size: 12px;                   /* Уменьшенный размер шрифта */
+    height: 26px;                      /* Уменьшенная высота */
+    padding: 0.25rem 0.5rem;           /* Уменьшенные отступы */
+  }
+  
+  .horizontal-menu-basic a {
+    font-size: 12px;                   /* Уменьшенный размер шрифта */
+    padding: 8px 3px;                  /* Уменьшенные отступы */
+  }
+  
+  .add-ticket-btn {
+    padding: 4px 8px;                  /* Уменьшенные отступы */
+    font-size: 12px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .logout-button {
+    font-size: 10px;                   /* Уменьшенный размер шрифта */
+    padding: 1px 6px;                  /* Уменьшенные отступы */
+  }
+  
+  .footer-center {
+    font-size: 16px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .status-badge {
+    font-size: 0.7em;                  /* Уменьшенный размер шрифта */
+    padding: 3px 6px;                  /* Уменьшенные отступы */
+  }
+  
+  .cell-content {
+    font-size: 12px;                   /* Уменьшенный размер шрифта */
+  }
+  
+  .ticket-number,
+  .client-name,
+  .executor-name,
+  .equipment-name,
+  .employee-name,
+  .service-name,
+  .organization-name,
+  .department-name {
+    font-size: 12px;                   /* Уменьшенный размер шрифта */
+  }
+}
